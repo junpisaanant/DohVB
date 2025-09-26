@@ -1,0 +1,3722 @@
+VERSION 5.00
+Object = "{E684D8A3-716C-4E59-AA94-7144C04B0074}#1.1#0"; "GridEX20.ocx"
+Object = "{C932BA88-4374-101B-A56C-00AA003668DC}#1.1#0"; "MSMASK32.OCX"
+Object = "{29961412-F89C-4F6C-8F23-EC11A54A81F5}#2.0#0"; "EMS_Control.ocx"
+Begin VB.Form frmEMSS476 
+   BackColor       =   &H00FFFFFF&
+   BorderStyle     =   0  'None
+   Caption         =   $"frmEMSS476.frx":0000
+   ClientHeight    =   7005
+   ClientLeft      =   1905
+   ClientTop       =   1410
+   ClientWidth     =   11895
+   LinkTopic       =   "Form2"
+   MaxButton       =   0   'False
+   MinButton       =   0   'False
+   ScaleHeight     =   7005
+   ScaleWidth      =   11895
+   ShowInTaskbar   =   0   'False
+   Begin VB.CommandButton cmdCancelApprove 
+      Caption         =   "Dummy2"
+      Height          =   300
+      Left            =   7290
+      TabIndex        =   84
+      Top             =   6870
+      Visible         =   0   'False
+      Width           =   800
+   End
+   Begin VB.CommandButton cmdApprove 
+      Caption         =   "Dummy1"
+      Height          =   300
+      Left            =   6960
+      TabIndex        =   83
+      Top             =   6690
+      Visible         =   0   'False
+      Width           =   800
+   End
+   Begin VB.CommandButton cmdUpdateDoc 
+      Caption         =   "ส่งคลังพัสดุ"
+      Height          =   300
+      Left            =   5820
+      TabIndex        =   76
+      Top             =   6600
+      Width           =   1100
+   End
+   Begin VB.CommandButton cmdF601 
+      Caption         =   "ใบรายงานขอซ่อม"
+      Height          =   300
+      Left            =   7980
+      TabIndex        =   51
+      Top             =   6600
+      Visible         =   0   'False
+      Width           =   1400
+   End
+   Begin VB.Frame Frame1 
+      BackColor       =   &H00FFFFFF&
+      Height          =   6495
+      Left            =   120
+      TabIndex        =   7
+      Top             =   0
+      Width           =   11655
+      Begin EMS_Control.SmartTab SmartTab1 
+         Height          =   375
+         Left            =   120
+         TabIndex        =   9
+         Top             =   1800
+         Width           =   6435
+         _ExtentX        =   11351
+         _ExtentY        =   661
+         CaptionColor    =   4210752
+         BeginProperty CaptionFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   700
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+         DisableCaptionColor=   14737632
+         FocusLineColor  =   0
+         MenuStyle       =   0
+         FixWidth        =   0   'False
+      End
+      Begin EMS.SmartTextBox txtUpdateDate 
+         Height          =   315
+         Left            =   9210
+         TabIndex        =   10
+         TabStop         =   0   'False
+         Top             =   6060
+         Width           =   1605
+         _ExtentX        =   2831
+         _ExtentY        =   556
+         BorderWidth     =   0
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   14936298
+         DisableForeColor=   0
+         Enabled         =   0   'False
+         MaxValue        =   0
+         MaxLength       =   0
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         ForeColor       =   -2147483630
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtUpdater 
+         Height          =   315
+         Left            =   6450
+         TabIndex        =   11
+         TabStop         =   0   'False
+         Top             =   6060
+         Width           =   1620
+         _ExtentX        =   2858
+         _ExtentY        =   556
+         BorderWidth     =   0
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   14936298
+         DisableForeColor=   0
+         Enabled         =   0   'False
+         MaxValue        =   0
+         MaxLength       =   0
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         ForeColor       =   -2147483630
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtCreateDate 
+         Height          =   315
+         Left            =   3330
+         TabIndex        =   12
+         TabStop         =   0   'False
+         Top             =   6060
+         Width           =   1605
+         _ExtentX        =   2831
+         _ExtentY        =   556
+         BorderWidth     =   0
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   14936298
+         DisableForeColor=   0
+         Enabled         =   0   'False
+         MaxValue        =   0
+         MaxLength       =   0
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         ForeColor       =   -2147483630
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtCreater 
+         Height          =   315
+         Left            =   720
+         TabIndex        =   13
+         TabStop         =   0   'False
+         Top             =   6060
+         Width           =   1620
+         _ExtentX        =   2858
+         _ExtentY        =   556
+         BorderWidth     =   0
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   14936298
+         DisableForeColor=   0
+         Enabled         =   0   'False
+         MaxValue        =   0
+         MaxLength       =   0
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         ForeColor       =   -2147483630
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin VB.Frame fraHead 
+         BackColor       =   &H00FFFFFF&
+         BorderStyle     =   0  'None
+         Caption         =   "ถึง"
+         Height          =   1515
+         Left            =   120
+         TabIndex        =   8
+         Top             =   240
+         Width           =   11415
+         Begin VB.CommandButton cmdDate 
+            Height          =   300
+            Index           =   1
+            Left            =   9405
+            Style           =   1  'Graphical
+            TabIndex        =   31
+            TabStop         =   0   'False
+            Top             =   240
+            Width           =   315
+         End
+         Begin VB.CommandButton cmdDate 
+            Height          =   300
+            Index           =   0
+            Left            =   5520
+            Style           =   1  'Graphical
+            TabIndex        =   29
+            TabStop         =   0   'False
+            Top             =   240
+            Width           =   315
+         End
+         Begin VB.CommandButton cmdDocNo 
+            Caption         =   "..."
+            Height          =   300
+            Left            =   2805
+            Style           =   1  'Graphical
+            TabIndex        =   28
+            TabStop         =   0   'False
+            Top             =   240
+            Width           =   315
+         End
+         Begin EMS.SmartTextBox txtDocNo 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   25
+            Top             =   240
+            Width           =   1575
+            _ExtentX        =   2778
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtFromSection 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   26
+            Top             =   600
+            Width           =   2055
+            _ExtentX        =   3625
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            MaxValue        =   0
+            MaxLength       =   0
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtRemark 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   27
+            Top             =   975
+            Width           =   5220
+            _ExtentX        =   9208
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            MaxValue        =   0
+            MaxLength       =   0
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin MSMask.MaskEdBox mskDate 
+            Height          =   300
+            Index           =   0
+            Left            =   4365
+            TabIndex        =   30
+            Top             =   247
+            Width           =   1140
+            _ExtentX        =   2011
+            _ExtentY        =   529
+            _Version        =   393216
+            Appearance      =   0
+            BackColor       =   16777215
+            MaxLength       =   10
+            Mask            =   "##/##/####"
+            PromptChar      =   "_"
+         End
+         Begin MSMask.MaskEdBox mskDate 
+            Height          =   300
+            Index           =   1
+            Left            =   8250
+            TabIndex        =   32
+            Top             =   240
+            Width           =   1140
+            _ExtentX        =   2011
+            _ExtentY        =   529
+            _Version        =   393216
+            Appearance      =   0
+            BackColor       =   16777215
+            MaxLength       =   10
+            Mask            =   "##/##/####"
+            PromptChar      =   "_"
+         End
+         Begin EMS.SmartTextBox txtToSection 
+            Height          =   315
+            Left            =   4365
+            TabIndex        =   33
+            Top             =   600
+            Width           =   2055
+            _ExtentX        =   3625
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            MaxValue        =   0
+            MaxLength       =   0
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtF601No 
+            Height          =   315
+            Left            =   8250
+            TabIndex        =   49
+            Top             =   600
+            Width           =   2055
+            _ExtentX        =   3625
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            MaxValue        =   0
+            MaxLength       =   0
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtMachineNo 
+            Height          =   315
+            Left            =   8250
+            TabIndex        =   82
+            Top             =   975
+            Width           =   1485
+            _ExtentX        =   2619
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            MaxValue        =   0
+            MaxLength       =   0
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin VB.Label lblMachineNo 
+            Alignment       =   1  'Right Justify
+            BackStyle       =   0  'Transparent
+            Caption         =   "หมายเลขเครื่องจักรกล "
+            ForeColor       =   &H00FF0000&
+            Height          =   210
+            Left            =   6600
+            TabIndex        =   75
+            Top             =   975
+            Width           =   1575
+         End
+         Begin VB.Label lblF601No 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "พ.6-01 เลขที่"
+            ForeColor       =   &H00FF0000&
+            Height          =   195
+            Left            =   7305
+            TabIndex        =   50
+            Top             =   600
+            Width           =   870
+         End
+         Begin VB.Label lblRemark 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "หมายเหตุ"
+            Height          =   195
+            Left            =   420
+            TabIndex        =   24
+            Top             =   975
+            Width           =   675
+         End
+         Begin VB.Label lblToSection 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "ถึง"
+            Height          =   195
+            Left            =   4065
+            TabIndex        =   23
+            Top             =   600
+            Width           =   180
+         End
+         Begin VB.Label lblFromSection 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "จาก"
+            Height          =   195
+            Left            =   825
+            TabIndex        =   22
+            Top             =   600
+            Width           =   270
+         End
+         Begin VB.Label lblReturnDate 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "วันที่รับคืน"
+            Height          =   195
+            Left            =   7440
+            TabIndex        =   21
+            Top             =   270
+            Width           =   735
+         End
+         Begin VB.Label lblDocDate 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "วันที่เอกสาร"
+            ForeColor       =   &H00FF0000&
+            Height          =   195
+            Left            =   3405
+            TabIndex        =   20
+            Top             =   270
+            Width           =   840
+         End
+         Begin VB.Label lblDocNo 
+            Alignment       =   1  'Right Justify
+            BackStyle       =   0  'Transparent
+            Caption         =   "เอกสารเลขที่"
+            ForeColor       =   &H000000FF&
+            Height          =   255
+            Left            =   0
+            TabIndex        =   19
+            Top             =   270
+            Width           =   1095
+         End
+      End
+      Begin VB.Frame fra1 
+         BackColor       =   &H00E8EFE0&
+         Height          =   3855
+         Left            =   120
+         TabIndex        =   14
+         Top             =   2160
+         Width           =   11415
+         Begin VB.CommandButton cmdEditItem 
+            Caption         =   "แก้ไขรายการ"
+            Height          =   300
+            Left            =   10050
+            TabIndex        =   47
+            Top             =   2310
+            Width           =   1245
+         End
+         Begin GridEX20.GridEX grdData 
+            Height          =   1965
+            Left            =   120
+            TabIndex        =   34
+            Top             =   210
+            Width           =   11175
+            _ExtentX        =   19711
+            _ExtentY        =   3466
+            Version         =   "2.0"
+            BoundColumnIndex=   ""
+            ReplaceColumnIndex=   ""
+            EmptyRows       =   -1  'True
+            MethodHoldFields=   -1  'True
+            GroupByBoxVisible=   0   'False
+            DataMode        =   99
+            ColumnHeaderHeight=   285
+            IntProp1        =   0
+            IntProp2        =   0
+            IntProp7        =   0
+            ColumnsCount    =   2
+            Column(1)       =   "frmEMSS476.frx":0005
+            Column(2)       =   "frmEMSS476.frx":00CD
+            FormatStylesCount=   6
+            FormatStyle(1)  =   "frmEMSS476.frx":0171
+            FormatStyle(2)  =   "frmEMSS476.frx":0251
+            FormatStyle(3)  =   "frmEMSS476.frx":03AD
+            FormatStyle(4)  =   "frmEMSS476.frx":045D
+            FormatStyle(5)  =   "frmEMSS476.frx":0511
+            FormatStyle(6)  =   "frmEMSS476.frx":05E9
+            ImageCount      =   0
+            PrinterProperties=   "frmEMSS476.frx":06A1
+         End
+         Begin EMS.SmartTextBox txtMakeCode 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   40
+            Top             =   2310
+            Width           =   1215
+            _ExtentX        =   2143
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtPartCode 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   41
+            Top             =   2670
+            Width           =   1215
+            _ExtentX        =   2143
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtUnit 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   42
+            Top             =   3030
+            Width           =   1575
+            _ExtentX        =   2778
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtUnitPrice 
+            Height          =   315
+            Left            =   4200
+            TabIndex        =   43
+            Top             =   3030
+            Width           =   1215
+            _ExtentX        =   2143
+            _ExtentY        =   556
+            Alignment       =   1
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            InputStyle      =   2
+            MaxLength       =   16
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtPartTypeCode 
+            Height          =   315
+            Left            =   6240
+            TabIndex        =   44
+            Top             =   2310
+            Width           =   975
+            _ExtentX        =   1720
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtMakeName 
+            Height          =   315
+            Left            =   2490
+            TabIndex        =   45
+            Top             =   2310
+            Width           =   2055
+            _ExtentX        =   3625
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtPartName 
+            Height          =   315
+            Left            =   2490
+            TabIndex        =   46
+            Top             =   2670
+            Width           =   3135
+            _ExtentX        =   5530
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtPartTypeName 
+            Height          =   315
+            Left            =   7290
+            TabIndex        =   48
+            Top             =   2310
+            Width           =   2535
+            _ExtentX        =   4471
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtQuantity 
+            Height          =   315
+            Left            =   6225
+            TabIndex        =   53
+            Top             =   3030
+            Width           =   975
+            _ExtentX        =   1720
+            _ExtentY        =   556
+            Alignment       =   1
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtTotalPrice 
+            Height          =   315
+            Left            =   8130
+            TabIndex        =   55
+            Top             =   3030
+            Width           =   1695
+            _ExtentX        =   2990
+            _ExtentY        =   556
+            Alignment       =   1
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            Enabled         =   0   'False
+            InputStyle      =   2
+            MaxLength       =   16
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin EMS.SmartTextBox txtFillIn 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   77
+            Top             =   3390
+            Width           =   1575
+            _ExtentX        =   2778
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableForeColor=   0
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin VB.Label lblFillIn 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "บรรจุใน"
+            Height          =   195
+            Left            =   510
+            TabIndex        =   78
+            Top             =   3390
+            Width           =   585
+         End
+         Begin VB.Label lblTotalPrice 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "ราคารวม"
+            Height          =   195
+            Left            =   7425
+            TabIndex        =   56
+            Top             =   3060
+            Width           =   630
+         End
+         Begin VB.Label lblQuantity 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "จำนวน"
+            Height          =   195
+            Left            =   5655
+            TabIndex        =   54
+            Top             =   3060
+            Width           =   495
+         End
+         Begin VB.Label lblPartType 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "รหัสประเภทพัสดุ"
+            Height          =   195
+            Left            =   5040
+            TabIndex        =   39
+            Top             =   2340
+            Width           =   1155
+         End
+         Begin VB.Label lblUnitPrice 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "ราคาต่อหน่วย"
+            ForeColor       =   &H00FF0000&
+            Height          =   195
+            Left            =   3135
+            TabIndex        =   38
+            Top             =   3060
+            Width           =   960
+         End
+         Begin VB.Label lblUnit 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "หน่วยนับ"
+            Height          =   195
+            Left            =   450
+            TabIndex        =   37
+            Top             =   3030
+            Width           =   645
+         End
+         Begin VB.Label lblPart 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "หมายเลขพัสดุ"
+            Height          =   195
+            Left            =   135
+            TabIndex        =   36
+            Top             =   2670
+            Width           =   960
+         End
+         Begin VB.Label lblMake 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "รหัสยี่ห้อ"
+            Height          =   195
+            Left            =   510
+            TabIndex        =   35
+            Top             =   2310
+            Width           =   585
+         End
+      End
+      Begin VB.Frame fra2 
+         BackColor       =   &H00E8EFE0&
+         Height          =   3855
+         Left            =   120
+         TabIndex        =   57
+         Top             =   2160
+         Width           =   11415
+         Begin VB.Frame Frame3 
+            BackColor       =   &H00E8EFE0&
+            Caption         =   "ผู้รับ"
+            Height          =   1455
+            Left            =   5760
+            TabIndex        =   65
+            Top             =   1530
+            Width           =   5400
+            Begin VB.CommandButton cmdDate 
+               Height          =   300
+               Index           =   4
+               Left            =   4920
+               Style           =   1  'Graphical
+               TabIndex        =   66
+               TabStop         =   0   'False
+               Top             =   367
+               Width           =   300
+            End
+            Begin EMS.SmartTextBox txtReceivePosition 
+               Height          =   315
+               Left            =   885
+               TabIndex        =   67
+               Top             =   780
+               Width           =   2205
+               _ExtentX        =   3889
+               _ExtentY        =   556
+               BorderStyle     =   0
+               BorderColor     =   0
+               DisableBackColor=   14936298
+               DisableForeColor=   0
+               MaxValue        =   0
+               MaxLength       =   100
+               ScrollBars      =   0
+               TabOnEnter      =   0   'False
+               Text            =   ""
+               FixLength       =   0
+               BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+                  Name            =   "MS Sans Serif"
+                  Size            =   8.25
+                  Charset         =   222
+                  Weight          =   400
+                  Underline       =   0   'False
+                  Italic          =   0   'False
+                  Strikethrough   =   0   'False
+               EndProperty
+            End
+            Begin MSMask.MaskEdBox mskDate 
+               Height          =   300
+               Index           =   4
+               Left            =   3810
+               TabIndex        =   68
+               Top             =   360
+               Width           =   1095
+               _ExtentX        =   1931
+               _ExtentY        =   529
+               _Version        =   393216
+               Appearance      =   0
+               MaxLength       =   10
+               Mask            =   "##/##/####"
+               PromptChar      =   "_"
+            End
+            Begin EMS.ComboSelect cboReceiveName 
+               Height          =   315
+               Left            =   180
+               TabIndex        =   81
+               Top             =   330
+               Width           =   2900
+               _ExtentX        =   5106
+               _ExtentY        =   556
+               BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+                  Name            =   "MS Sans Serif"
+                  Size            =   8.25
+                  Charset         =   222
+                  Weight          =   400
+                  Underline       =   0   'False
+                  Italic          =   0   'False
+                  Strikethrough   =   0   'False
+               EndProperty
+            End
+            Begin VB.Label lblSignReceiveDate 
+               Alignment       =   1  'Right Justify
+               AutoSize        =   -1  'True
+               BackColor       =   &H00FFFFFF&
+               BackStyle       =   0  'Transparent
+               Caption         =   "ลงวันที่"
+               Height          =   195
+               Left            =   3255
+               TabIndex        =   70
+               Top             =   390
+               Width           =   480
+            End
+            Begin VB.Label lblReceivePosition 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "ตำแหน่ง"
+               Height          =   195
+               Left            =   240
+               TabIndex        =   69
+               Top             =   780
+               Width           =   600
+            End
+         End
+         Begin VB.CommandButton cmdDate 
+            Height          =   300
+            Index           =   2
+            Left            =   8940
+            Style           =   1  'Graphical
+            TabIndex        =   64
+            TabStop         =   0   'False
+            Top             =   630
+            Width           =   300
+         End
+         Begin VB.Frame Frame10 
+            BackColor       =   &H00E8EFE0&
+            Caption         =   "ผู้จัดส่ง"
+            ForeColor       =   &H00FF0000&
+            Height          =   1455
+            Left            =   210
+            TabIndex        =   58
+            Top             =   1530
+            Width           =   5400
+            Begin VB.CommandButton cmdDate 
+               Height          =   300
+               Index           =   3
+               Left            =   4800
+               Style           =   1  'Graphical
+               TabIndex        =   59
+               TabStop         =   0   'False
+               Top             =   367
+               Width           =   300
+            End
+            Begin EMS.SmartTextBox txtSendPosition 
+               Height          =   315
+               Left            =   825
+               TabIndex        =   60
+               Top             =   780
+               Width           =   2205
+               _ExtentX        =   3889
+               _ExtentY        =   556
+               BorderStyle     =   0
+               BorderColor     =   0
+               DisableBackColor=   14936298
+               DisableForeColor=   0
+               MaxValue        =   0
+               MaxLength       =   100
+               ScrollBars      =   0
+               TabOnEnter      =   0   'False
+               Text            =   ""
+               FixLength       =   0
+               BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+                  Name            =   "MS Sans Serif"
+                  Size            =   8.25
+                  Charset         =   222
+                  Weight          =   400
+                  Underline       =   0   'False
+                  Italic          =   0   'False
+                  Strikethrough   =   0   'False
+               EndProperty
+            End
+            Begin MSMask.MaskEdBox mskDate 
+               Height          =   300
+               Index           =   3
+               Left            =   3690
+               TabIndex        =   61
+               Top             =   360
+               Width           =   1095
+               _ExtentX        =   1931
+               _ExtentY        =   529
+               _Version        =   393216
+               Appearance      =   0
+               MaxLength       =   10
+               Mask            =   "##/##/####"
+               PromptChar      =   "_"
+            End
+            Begin EMS.ComboSelect cboSendName 
+               Height          =   315
+               Left            =   120
+               TabIndex        =   80
+               Top             =   330
+               Width           =   2900
+               _ExtentX        =   5106
+               _ExtentY        =   556
+               BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+                  Name            =   "MS Sans Serif"
+                  Size            =   8.25
+                  Charset         =   222
+                  Weight          =   400
+                  Underline       =   0   'False
+                  Italic          =   0   'False
+                  Strikethrough   =   0   'False
+               EndProperty
+            End
+            Begin VB.Label lblSendPosition 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "ตำแหน่ง"
+               Height          =   195
+               Left            =   180
+               TabIndex        =   63
+               Top             =   780
+               Width           =   600
+            End
+            Begin VB.Label lblSignSendDate 
+               Alignment       =   1  'Right Justify
+               AutoSize        =   -1  'True
+               BackColor       =   &H00FFFFFF&
+               BackStyle       =   0  'Transparent
+               Caption         =   "ลงวันที่"
+               Height          =   195
+               Left            =   3135
+               TabIndex        =   62
+               Top             =   390
+               Width           =   480
+            End
+         End
+         Begin MSMask.MaskEdBox mskDate 
+            Height          =   300
+            Index           =   2
+            Left            =   7620
+            TabIndex        =   71
+            Top             =   630
+            Width           =   1275
+            _ExtentX        =   2249
+            _ExtentY        =   529
+            _Version        =   393216
+            Appearance      =   0
+            MaxLength       =   10
+            Mask            =   "##/##/####"
+            PromptChar      =   "_"
+         End
+         Begin EMS.SmartTextBox txtSendBy 
+            Height          =   315
+            Left            =   1200
+            TabIndex        =   72
+            Top             =   630
+            Width           =   5415
+            _ExtentX        =   9551
+            _ExtentY        =   556
+            BorderStyle     =   0
+            BorderColor     =   0
+            DisableBackColor=   14936298
+            DisableForeColor=   0
+            MaxValue        =   0
+            MaxLength       =   100
+            ScrollBars      =   0
+            TabOnEnter      =   0   'False
+            Text            =   ""
+            FixLength       =   0
+            BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   222
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+         End
+         Begin VB.Label lblSendBy 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "ส่งไปโดย"
+            ForeColor       =   &H00FF0000&
+            Height          =   195
+            Left            =   450
+            TabIndex        =   74
+            Top             =   630
+            Width           =   645
+         End
+         Begin VB.Label lblSendDate 
+            Alignment       =   1  'Right Justify
+            AutoSize        =   -1  'True
+            BackColor       =   &H00FFFFFF&
+            BackStyle       =   0  'Transparent
+            Caption         =   "วันที่"
+            ForeColor       =   &H00FF0000&
+            Height          =   195
+            Left            =   7260
+            TabIndex        =   73
+            Top             =   660
+            Width           =   315
+         End
+      End
+      Begin VB.Label lblStatus 
+         AutoSize        =   -1  'True
+         BackColor       =   &H00FFFFFF&
+         Caption         =   "สถานะ -"
+         ForeColor       =   &H00FF0000&
+         Height          =   195
+         Left            =   7140
+         TabIndex        =   79
+         Top             =   1830
+         Width           =   555
+      End
+      Begin VB.Label lblUpdater 
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H00FFFFFF&
+         BackStyle       =   0  'Transparent
+         Caption         =   "ผู้ปรับปรุง"
+         Height          =   375
+         Left            =   5640
+         TabIndex        =   18
+         Top             =   6060
+         Width           =   735
+      End
+      Begin VB.Label lblUpdateDate 
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H00FFFFFF&
+         BackStyle       =   0  'Transparent
+         Caption         =   "วันที่ปรับปรุง"
+         Height          =   375
+         Left            =   8130
+         TabIndex        =   17
+         Top             =   6060
+         Width           =   975
+      End
+      Begin VB.Label lblCreateDate 
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H00FFFFFF&
+         BackStyle       =   0  'Transparent
+         Caption         =   "วันที่สร้าง"
+         Height          =   375
+         Index           =   0
+         Left            =   2460
+         TabIndex        =   16
+         Top             =   6060
+         Width           =   735
+      End
+      Begin VB.Label lblCreater 
+         Alignment       =   1  'Right Justify
+         BackColor       =   &H00FFFFFF&
+         BackStyle       =   0  'Transparent
+         Caption         =   "ผู้สร้าง"
+         Height          =   255
+         Left            =   120
+         TabIndex        =   15
+         Top             =   6060
+         Width           =   495
+      End
+   End
+   Begin VB.CommandButton cmdEdit 
+      Caption         =   "แก้ไข"
+      Height          =   300
+      Left            =   1260
+      TabIndex        =   1
+      Top             =   6600
+      Width           =   1100
+   End
+   Begin VB.CommandButton cmdDelete 
+      Caption         =   "ลบ"
+      Height          =   300
+      Left            =   2400
+      TabIndex        =   2
+      Top             =   6600
+      Width           =   1100
+   End
+   Begin VB.CommandButton cmdSearch 
+      Caption         =   "ค้นหา"
+      Height          =   300
+      Left            =   3540
+      TabIndex        =   3
+      Top             =   6600
+      Width           =   1100
+   End
+   Begin VB.CommandButton cmdPrint 
+      Caption         =   "พิมพ์"
+      Height          =   300
+      Left            =   4680
+      TabIndex        =   4
+      Top             =   6600
+      Width           =   1100
+   End
+   Begin VB.CommandButton cmdAdd 
+      Caption         =   "เพิ่ม"
+      Height          =   300
+      Left            =   120
+      TabIndex        =   0
+      Top             =   6600
+      Width           =   1100
+   End
+   Begin VB.CommandButton cmdSave 
+      Caption         =   "บันทึก"
+      Height          =   300
+      Left            =   9420
+      TabIndex        =   5
+      Top             =   6600
+      Width           =   1100
+   End
+   Begin VB.CommandButton cmdExit 
+      BackColor       =   &H00FFFFFF&
+      Caption         =   "ออก"
+      Height          =   300
+      Left            =   10560
+      TabIndex        =   6
+      Top             =   6600
+      Width           =   1100
+   End
+   Begin VB.CommandButton cmdCancel 
+      Caption         =   "ยกเลิก"
+      Height          =   300
+      Left            =   10560
+      TabIndex        =   52
+      Top             =   6600
+      Visible         =   0   'False
+      Width           =   1100
+   End
+End
+Attribute VB_Name = "frmEMSS476"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Explicit
+
+Private mLock As clsLockUI
+Private Const MODULE_NAME = "frmEMSS476"
+Private Const FORM_TITLE = "การส่ง Component เข้าคลังพัสดุ"
+Private Const SCREEN_ID = "EMSS476"
+
+Private Const CONST_COL_COUNT = 13
+
+Private Const CONST_SEQUENCE = 0
+Private Const CONST_PART_ID = 1
+Private Const CONST_PART_CODE = 2
+Private Const CONST_PART_NAME = 3
+Private Const CONST_MAKE_CODE = 4
+Private Const CONST_MAKE_NAME = 5
+Private Const CONST_PART_TYPE_CODE = 6
+Private Const CONST_PART_TYPE_NAME = 7
+Private Const CONST_QUANTITY = 8
+Private Const CONST_UNIT_SHORT_NAME = 9
+Private Const CONST_UNIT_PRICE = 10
+Private Const CONST_TOTAL_PRICE = 11
+Private Const CONST_FILL_IN = 12
+
+Private Const CONST_REPAIR_REQ_ID = 0
+Private Const CONST_F601_NO = 1
+Private Const CONST_F601_DATE = 2
+Private Const CONST_DOH_NO = 3
+
+Private Const CONST_STATUS_O = "O"          'จัดทำเอกสาร
+Private Const CONST_STATUS_S = "S"           'ส่งคลังพัสดุ
+Private Const CONST_STATUS_C = "C"           'รับแล้ว
+
+Private Const CONST_SERVICE_OPTION_E = "E"        'แก้ไข
+Private Const CONST_SERVICE_OPTION_S = "S"        'ส่งคลังพัสดุ
+Private Const CONST_SERVICE_OPTION_C = "C"        'ยกเลิกส่งคลังพัสดุ
+
+Private Const CONST_REPAIR_REQ_TYPE_COMPONENT = "C"
+
+Private mCArray As CGrdArray
+Private mCGridEx As CGridEX
+
+Private mMainMode As Enum_ScrMode
+Private mSubMode As Enum_ScrMode
+Private mPartReturnID As String
+Private mPartID As String
+Private mRepairReqID As String
+Private mServiceOption As String
+Private mDocSTATUS As String
+Private mFlagProcessByUser As Boolean
+Private mF601Date As String
+Private mFlagDocNoOK As Boolean
+Private mTmpDocNo As String
+Private mDocNO As String
+
+'###############################################
+'##                                              Property                                                   ##
+'###############################################
+
+
+'###############################################
+'##                                          Form Event                                                  ##
+'###############################################
+
+Private Sub Form_Activate()
+On Error GoTo ErrHandle
+
+   frmMain.cStatusBar1.FormNo = Me.tag
+   frmMain.lblScreenName.Caption = FORM_TITLE
+   Call Refresh_Tab_Control(Me)
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Activate")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub Form_Load()
+On Error GoTo ErrHandle
+    
+    Set mLock = New clsLockUI
+    Call mLock.init(Me)
+    
+    Me.tag = SCREEN_ID & "-" & gCurrBudgetType
+    cmdAdd.tag = "ADD"
+    cmdEdit.tag = "EDIT"
+    cmdDelete.tag = "DELETE"
+    cmdSearch.tag = "SEARCH"
+    cmdDocNo.tag = "SEARCH"
+    cmdPrint.tag = "PRINT"
+    cmdApprove.tag = "APPROVE"
+    cmdCancelApprove.tag = "CANCEL_APPROVE"
+    Call InitForm_Style(Me)
+
+   Call InitData
+   Call InitGrid
+   Call SetTabIndex
+   Call SetInitControlProperty
+   
+   mMainMode = Initial
+   mSubMode = Initial
+   Call SetMode(Me, mMainMode)
+   Call SetLocalMode
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Load")
+   err.Raise gErrhandler.LastErrNo, "Form_Load", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+On Error GoTo ErrHandle
+   
+   Set frmEMSS472 = Nothing
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Unload")
+   err.Raise gErrhandler.LastErrNo, "Form_Unload", gErrhandler.LastErrMsg
+End Sub
+
+'###############################################
+'##                                Command Button Event                                    ##
+'###############################################
+
+Private Sub cmdDocNo_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+
+   Call MySeachClick
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdDocNo_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdAdd_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   Call ClearMainData
+   
+   If Not GetLastReturnSign Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   mMainMode = Add
+   mSubMode = Ready
+   Call SetMode(Me, mMainMode)
+   Call SetLocalMode
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdAdd_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdEdit_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   mServiceOption = CONST_SERVICE_OPTION_E
+   
+   mMainMode = Edit
+   If mDocSTATUS = CONST_STATUS_O Then
+      mSubMode = Ready
+   Else
+      mSubMode = Initial
+   End If
+   Call SetMode(Me, mMainMode)
+   Call SetLocalMode
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdEdit_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdDelete_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   If MsgBox(GetMsg(Delete_Data_Confirm, " เอกสารการส่ง Component "), vbYesNo + vbQuestion + vbDefaultButton2, "ยืนยัน") = vbNo Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not DeleteReturn Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   Call ClearMainData
+   
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdDelete_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdSearch_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+
+   Call MySeachClick
+   
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdSearch_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdPrint_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   Dim Errcode As Long
+   Dim clsReport As clsReport
+   
+   Set clsReport = New clsRptEMSF308
+   Load frmPreview
+   Set clsReport.VSPrinter = frmPreview.mSVSP
+   
+   Call clsReport.AddParam(mPartReturnID, "PART_RETURN_ID")
+   
+   If Not clsReport.Prints(Errcode) Then GoTo BEFORE_EXIT
+   
+   Call Openform_Child(frmPreview, frmMain.hwnd, True)
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdPrint_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdUpdateDoc_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   Select Case mDocSTATUS
+      Case CONST_STATUS_O
+         If MsgBox(GetMsg(Confirmation, "ส่งคลังพัสดุ "), vbQuestion + vbYesNo, MSG_TITLE_QUESTION) = vbNo Then
+            GoTo BEFORE_EXIT
+         End If
+         mServiceOption = CONST_SERVICE_OPTION_S
+         
+      Case CONST_STATUS_S
+         If MsgBox(GetMsg(Confirmation, "ยกเลิกส่งคลัง "), vbQuestion + vbYesNo, MSG_TITLE_QUESTION) = vbNo Then
+            GoTo BEFORE_EXIT
+         End If
+         mServiceOption = CONST_SERVICE_OPTION_C
+         
+      Case Else
+         GoTo BEFORE_EXIT
+   End Select
+   
+   If Not UpdateReturn Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   Call SetLocalMode
+   
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdUpdateDoc_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdF601_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+
+   Dim i As Integer
+   Dim frm As frmEMSS421s
+   
+   Set frm = New frmEMSS421s
+   frm.RepairReqType = CONST_REPAIR_REQ_TYPE_COMPONENT
+   frm.show vbModal
+   
+   If Not frm.gConfirm Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   mRepairReqID = frm.REPAIR_REQ_ID
+   txtF601No.Text = frm.DOC_NO
+   txtMachineNo.Text = frm.DOH_NO
+      
+   If Not GetRepairComponent Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If mCArray.ItemCount > 0 Then
+      For i = 1 To mCArray.ItemCount
+         mPartID = mCArray.data(i, CONST_PART_ID)
+         If Not GetPartInvtory Then
+            If Not InsertInventory Then
+               GoTo BEFORE_EXIT
+            End If
+         End If
+      Next i
+   End If
+   
+   Set frm = Nothing
+   
+   mSubMode = Ready
+   Call SetLocalMode
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdF104_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdSave_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   If Not ValidateMainData Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If mMainMode = Add Then
+      If Not InsertReturn Then
+         GoTo BEFORE_EXIT
+      End If
+   ElseIf mMainMode = Edit Then
+      mServiceOption = CONST_SERVICE_OPTION_E
+      If Not UpdateReturn Then
+         GoTo BEFORE_EXIT
+      End If
+   End If
+   
+   If Not GetReturn Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   mMainMode = Ready
+   mSubMode = Initial
+   Call SetMode(Me, mMainMode)
+   Call SetLocalMode
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdSave_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdCancel_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   If mMainMode = Add Then
+      Call ClearMainData
+      mMainMode = Initial
+      mSubMode = Initial
+      
+   ElseIf mMainMode = Edit Then
+      Call ClearMainData
+      If Not GetReturn Then
+         GoTo BEFORE_EXIT
+      End If
+      mMainMode = Ready
+      mSubMode = Initial
+   End If
+   
+   Call SetMode(Me, mMainMode)
+   Call SetLocalMode
+      
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdCancel_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdEditItem_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+
+   Dim i As Integer
+   
+   If Not ValidateSubData Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   i = grdData.row
+   mCArray(i, CONST_FILL_IN) = Trim$(txtFillIn.Text)
+   mCArray(i, CONST_UNIT_PRICE) = txtUnitPrice.Text
+   mCArray(i, CONST_TOTAL_PRICE) = txtTotalPrice.Text
+   
+   mCGridEx.RefreshRowIndex (i)
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdEditItem_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdSaveItem_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   Dim i As Integer
+   
+   If Not ValidateSubData Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   i = grdData.row
+   mCArray.data(i, CONST_UNIT_PRICE) = Trim$(txtUnitPrice.Text)
+   mCArray.data(i, CONST_TOTAL_PRICE) = Trim$(txtTotalPrice.Text)
+   mCArray.data(i, CONST_FILL_IN) = Trim$(txtFillIn.Text)
+   
+   mCGridEx.Rebind
+   
+   grdData.row = i
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdSaveItem_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdCancelItem_Click()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   Call ClearSubData
+   mCGridEx.Rebind
+   
+   If mCArray.ItemCount > 0 Then
+      grdData.row = mCArray.ItemCount
+   End If
+   
+   mSubMode = Ready
+   Call SetLocalMode
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdCancelItem_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdExit_Click()
+On Error GoTo ErrHandle
+
+   Unload Me
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "cmdExit_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdDate_Click(index As Integer)
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+
+   Call ClickCalendar(mskDate(index))
+   
+   Me.Enabled = True
+   If mskDate(index).Enabled Then
+      mskDate(index).SetFocus
+   End If
+   
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdDate_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+'###############################################
+'##                                     Common Event                                               ##
+'###############################################
+
+Private Sub SmartTab1_Click(index As Integer)
+On Error GoTo ErrHandle
+
+   Select Case index
+        Case 0
+            fra1.Visible = True
+            fra2.Visible = False
+        Case 1
+            fra1.Visible = False
+            fra2.Visible = True
+    End Select
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "SmartTab1_Click")
+   err.Raise gErrhandler.LastErrNo, "SmartTab1_Click", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub txtDocNo_Change()
+On Error GoTo ErrHandle
+   
+   If mMainMode <> Ready And mMainMode <> Initial Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   Call ClearMainData("txtDocNo")
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "txtDocNo_Change")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub txtDocNo_KeyPress(KeyAscii As Integer)
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+
+   If KeyAscii <> vbKeyReturn Or (mMainMode <> Ready And mMainMode <> Initial) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not CheckKeyPress_Permission(cmdSearch.tag, KeyAscii) Then GoTo BEFORE_EXIT
+   
+   If Len(Trim$(txtDocNo.Text)) = 0 Then
+      MsgBox GetMsg(Missing_Data, "เอกสารเลขที่"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      If txtDocNo.Enabled Then
+         txtDocNo.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   mPartReturnID = ""
+   mDocNO = Trim$(txtDocNo.Text)
+   
+   If Not GetReturn Then
+      Me.Enabled = True
+      If txtDocNo.Enabled Then
+         txtDocNo.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   mMainMode = Ready
+   mSubMode = Initial
+   Call SetMode(Me, mMainMode)
+   Call SetLocalMode
+   
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "txtDocNo_KeyPress")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub txtQuantity_Change()
+On Error GoTo ErrHandle
+
+   If Not mFlagProcessByUser Then
+      GoTo BEFORE_EXIT
+   End If
+
+   txtQuantity.Text = Format_Number(txtQuantity.Text, 0, False)
+   If Len(Trim$(txtQuantity.Text)) = 1 Then
+      txtQuantity.SelStart = 1
+   End If
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "txtQuantity_Change")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub grdData_SelectionChange()
+On Error GoTo ErrHandle
+
+   If grdData.row <= 0 Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   txtMakeCode.Text = mCArray.data(grdData.row, CONST_MAKE_CODE)
+   txtMakeName.Text = mCArray.data(grdData.row, CONST_MAKE_NAME)
+   txtPartTypeCode.Text = mCArray.data(grdData.row, CONST_PART_TYPE_CODE)
+   txtPartTypeName.Text = mCArray.data(grdData.row, CONST_PART_TYPE_NAME)
+   txtPartCode.Text = mCArray.data(grdData.row, CONST_PART_CODE)
+   txtPartName.Text = mCArray.data(grdData.row, CONST_PART_NAME)
+   txtUnit.Text = mCArray.data(grdData.row, CONST_UNIT_SHORT_NAME)
+   txtUnitPrice.Text = mCArray.data(grdData.row, CONST_UNIT_PRICE)
+   txtQuantity.Text = mCArray.data(grdData.row, CONST_QUANTITY)
+   txtTotalPrice.Text = mCArray.data(grdData.row, CONST_TOTAL_PRICE)
+   txtFillIn.Text = mCArray.data(grdData.row, CONST_FILL_IN)
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "grdData_SelectionChange")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub txtUnitPrice_Change()
+On Error GoTo ErrHandle
+
+   If txtUnitPrice.Text = "" Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   txtTotalPrice.Text = str(CDbl(txtUnitPrice.Text) * val(txtQuantity.Text))
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "txtUnitPrice_Change")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cboSendName_Change()
+   txtSendPosition.Text = cboSendName.Text2
+End Sub
+
+Private Sub cboSendName_Click()
+   txtSendPosition.Text = cboSendName.Text2
+End Sub
+
+Private Sub cboReceiveName_Change()
+   txtReceivePosition.Text = cboReceiveName.Text2
+End Sub
+
+Private Sub cboReceiveName_Click()
+   txtReceivePosition.Text = cboReceiveName.Text2
+End Sub
+
+'###############################################
+'##                                         Sub & Function                                            ##
+'###############################################
+
+Private Sub InitData()
+On Error GoTo ErrHandle
+   
+   Dim i As Integer
+   
+   For i = 0 To cmdDate.count - 1
+        cmdDate(i).Picture = LoadResPicture("CALENDAR", 0)
+    Next i
+    
+   SmartTab1.AddMenu ("รายการอะไหล่")
+   SmartTab1.AddMenu ("ข้อมูลการลงนาม")
+   SmartTab1.ShowMenu
+   SmartTab1.Selected(0) = True
+   
+   cboSendName.Clone = gCboOfficer
+   cboReceiveName.Clone = gCboOfficer
+   
+   cboSendName.LockLevel = cbsOffice
+   cboReceiveName.LockLevel = cbsOffice
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "InitData")
+   err.Raise gErrhandler.LastErrNo, "InitData", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub SetTabIndex()
+On Error GoTo ErrHandle
+
+   Dim index As Integer
+   Dim obj As control
+   
+   For Each obj In Me
+      If TypeOf obj Is SmartTab Then
+         obj.TabStop = False
+      ElseIf Not TypeOf obj Is Label And Not TypeOf obj Is Frame Then
+         obj.TabStop = True
+      End If
+   Next
+   
+   index = 0
+   txtDocNo.TabIndex = index
+   index = index + 1
+   cmdDocNo.TabIndex = index
+   index = index + 1
+   mskDate(0).TabIndex = index
+   index = index + 1
+   cmdDate(0).TabIndex = index
+   index = index + 1
+   mskDate(1).TabIndex = index
+   index = index + 1
+   cmdDate(1).TabIndex = index
+   index = index + 1
+   txtFromSection.TabIndex = index
+   index = index + 1
+   txtToSection.TabIndex = index
+   index = index + 1
+   txtRemark.TabIndex = index
+   index = index + 1
+   grdData.TabIndex = index
+   index = index + 1
+   txtUnitPrice.TabIndex = index
+   index = index + 1
+   txtFillIn.TabIndex = index
+   index = index + 1
+   cmdEditItem.TabIndex = index
+   index = index + 1
+   txtSendBy.TabIndex = index
+   index = index + 1
+   mskDate(2).TabIndex = index
+   index = index + 1
+   cmdDate(2).TabIndex = index
+   index = index + 1
+   cboSendName.TabIndex = index
+   index = index + 1
+   mskDate(3).TabIndex = index
+   index = index + 1
+   cmdDate(3).TabIndex = index
+   index = index + 1
+   txtSendPosition.TabIndex = index
+   index = index + 1
+   cboReceiveName.TabIndex = index
+   index = index + 1
+   mskDate(4).TabIndex = index
+   index = index + 1
+   cmdDate(4).TabIndex = index
+   index = index + 1
+   txtReceivePosition.TabIndex = index
+   index = index + 1
+   cmdAdd.TabIndex = index
+   index = index + 1
+   cmdEdit.TabIndex = index
+   index = index + 1
+   cmdDelete.TabIndex = index
+   index = index + 1
+   cmdSearch.TabIndex = index
+   index = index + 1
+   cmdPrint.TabIndex = index
+   index = index + 1
+   cmdUpdateDoc.TabIndex = index
+   index = index + 1
+   cmdF601.TabIndex = index
+   index = index + 1
+   cmdSave.TabIndex = index
+   index = index + 1
+   cmdCancel.TabIndex = index
+   index = index + 1
+   cmdExit.TabIndex = index
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "SetTabIndex")
+   err.Raise gErrhandler.LastErrNo, "SetTabIndex", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub SetInitControlProperty()
+On Error GoTo ErrHandle
+
+   txtDocNo.MaxLength = 20
+   txtFromSection.MaxLength = 100
+   txtToSection.MaxLength = 100
+   txtRemark.MaxLength = 250
+   
+   txtUnitPrice.alignment = vbRightJustify
+   txtUnitPrice.InputStyle = eCurrency
+   txtUnitPrice.MaxValue = 100000000000000#
+   txtFillIn.MaxLength = 50
+   
+   txtSendBy.MaxLength = 100
+   txtSendPosition.MaxLength = 100
+   txtReceivePosition.MaxLength = 100
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "SetInitControlProperty")
+   err.Raise gErrhandler.LastErrNo, "SetInitControlProperty", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub MySeachClick()
+On Error GoTo ErrHandle
+   
+   Dim frm As frmEMSS477
+   
+   Set frm = New frmEMSS477
+   frm.show vbModal, Me
+   
+   If Not frm.GetConfirm Then
+      GoTo BEFORE_EXIT
+   End If
+
+   mPartReturnID = frm.GetPartReturnID
+   If Not GetReturn Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   Set frm = Nothing
+   
+   mMainMode = Ready
+   mSubMode = Initial
+   Call SetMode(Me, mMainMode)
+   Call SetLocalMode
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "MySeachClick")
+   err.Raise gErrhandler.LastErrNo, "MySeachClick", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub InitGrid()
+On Error GoTo ErrHandle
+
+   Dim m_ColCount As Long
+   Dim m_GXColumns() As GXColumn
+   Dim m_TotalWidth As Long
+
+   Set mCGridEx = New CGridEX
+   Set mCArray = New CGrdArray
+
+   Call Grid_Init_Default(grdData, False, True, True)
+
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ลำดับ", 1, jgexAlignCenter)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "PART_ID", 0, jgexAlignCenter, , , False)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "หมายเลขพัสดุ", 3, jgexAlignLeft)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ชื่อพัสดุ", 3, jgexAlignLeft)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "รหัสยี่ห้อ", 2, jgexAlignRight)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "MAKE_NAME", 0, jgexAlignCenter, , , False)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "รหัสประเภท", 2, jgexAlignCenter)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "PART_TYPE_NAME", 0, jgexAlignCenter, , , False)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "จำนวน", 2, jgexAlignCenter)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "หน่วยนับ", 2, jgexAlignCenter)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ราคาต่อหน่วย", 3, jgexAlignRight)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ราคารวม", 3, jgexAlignRight)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "บรรจุใน", 2, jgexAlignCenter)
+   
+   m_TotalWidth = 23
+
+   Call CrateGrid(grdData, m_GXColumns, m_TotalWidth, 480)
+
+   Call CrateGrid(grdData, m_GXColumns, m_TotalWidth)
+   Call mCArray.init(CONST_COL_COUNT)
+   Call mCGridEx.InitObject(grdData, mCArray, , False)
+
+   mCGridEx.AutoSortColumn = False
+   mCGridEx.NotColumnResize = True
+   grdData.AllowEdit = False
+   grdData.ColumnAutoResize = True
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "InitgrdData")
+   err.Raise gErrhandler.LastErrNo, "InitgrdData", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub SetLocalMode()
+On Error GoTo ErrHandle
+   
+   Dim obj As control
+   
+   'MainMode
+   Select Case mMainMode
+      Case Initial
+         For Each obj In Me
+            If Not TypeOf obj Is Label And Not TypeOf obj Is Frame Then
+               obj.Enabled = False
+            End If
+            If obj.name = "cmdAdd" Or obj.name = "cmdEdit" Or obj.name = "cmdDelete" _
+            Or obj.name = "cmdSearch" Or obj.name = "cmdPrint" Or obj.name = "cmdExit" _
+            Or obj.name = "SmartTab1" Or obj.name = "cmdDocNo" Then
+                  obj.Enabled = cBoolTag(obj.tag)
+            End If
+         Next
+            
+         txtDocNo.Enabled = True
+         cmdUpdateDoc.Visible = False
+         cmdF601.Visible = False
+         cmdSave.Visible = False
+         cmdCancel.Visible = False
+      
+         
+      Case Ready
+         For Each obj In Me
+            If Not TypeOf obj Is Label And Not TypeOf obj Is Frame Then
+               obj.Enabled = False
+            End If
+            If obj.name = "cmdAdd" Or obj.name = "cmdEdit" Or obj.name = "cmdDelete" _
+            Or obj.name = "cmdSearch" Or obj.name = "cmdPrint" Or obj.name = "cmdExit" _
+            Or obj.name = "SmartTab1" Or obj.name = "cmdDocNo" Then
+                  obj.Enabled = cBoolTag(obj.tag)
+            End If
+         Next
+         
+         txtDocNo.Enabled = True
+         cmdF601.Visible = False
+         cmdSave.Visible = False
+         cmdCancel.Visible = False
+         
+         Select Case mDocSTATUS
+            Case CONST_STATUS_O
+               cmdEdit.Enabled = cBoolTag(cmdEdit.tag)
+               cmdDelete.Enabled = cBoolTag(cmdDelete.tag)
+            
+               cmdUpdateDoc.Caption = "ส่งคลังพัสดุ"
+               cmdUpdateDoc.Visible = True
+               cmdUpdateDoc.Enabled = cBoolTag(cmdApprove.tag)
+               
+            Case CONST_STATUS_S
+               cmdEdit.Enabled = cBoolTag(cmdEdit.tag)
+               cmdDelete.Enabled = False
+               
+               cmdUpdateDoc.Caption = "ยกเลิกส่งคลัง"
+               cmdUpdateDoc.Visible = True
+               cmdUpdateDoc.Enabled = cBoolTag(cmdCancelApprove.tag)
+               
+            Case Else
+               cmdEdit.Enabled = False
+               cmdDelete.Enabled = False
+               
+               cmdUpdateDoc.Caption = "ยกเลิกส่งคลัง"
+               cmdUpdateDoc.Visible = True
+               cmdUpdateDoc.Enabled = False
+               
+         End Select
+         
+         
+      Case Add
+         txtDocNo.Enabled = True
+         cmdDocNo.Enabled = False
+         mskDate(0).Enabled = True
+         cmdDate(0).Enabled = True
+         txtFromSection.Enabled = True
+         txtToSection.Enabled = True
+         txtRemark.Enabled = True
+         
+         txtSendBy.Enabled = True
+         mskDate(2).Enabled = True
+         cmdDate(2).Enabled = True
+         cboSendName.Enabled = True
+         txtSendPosition.Enabled = True
+         mskDate(3).Enabled = True
+         cmdDate(3).Enabled = True
+         cboReceiveName.Enabled = True
+         txtReceivePosition.Enabled = True
+         mskDate(4).Enabled = True
+         cmdDate(4).Enabled = True
+         
+         cmdUpdateDoc.Visible = False
+         cmdUpdateDoc.Enabled = False
+         cmdF601.Visible = True
+         cmdF601.Enabled = True
+         
+      Case Edit
+         If mDocSTATUS = CONST_STATUS_O Then
+            txtDocNo.Enabled = True
+            cmdDocNo.Enabled = False
+            mskDate(0).Enabled = True
+            cmdDate(0).Enabled = True
+            txtFromSection.Enabled = True
+            txtToSection.Enabled = True
+            txtRemark.Enabled = True
+            cmdF601.Visible = True
+            cmdF601.Enabled = True
+         Else
+            txtDocNo.Enabled = False
+            cmdDocNo.Enabled = False
+            mskDate(0).Enabled = False
+            cmdDate(0).Enabled = False
+            txtFromSection.Enabled = False
+            txtToSection.Enabled = False
+            txtRemark.Enabled = False
+            cmdF601.Visible = True
+            cmdF601.Enabled = False
+         End If
+         
+         txtSendBy.Enabled = True
+         mskDate(2).Enabled = True
+         cmdDate(2).Enabled = True
+         cboSendName.Enabled = True
+         txtSendPosition.Enabled = True
+         mskDate(3).Enabled = True
+         cmdDate(3).Enabled = True
+         cboReceiveName.Enabled = True
+         txtReceivePosition.Enabled = True
+         mskDate(4).Enabled = True
+         cmdDate(4).Enabled = True
+         
+         cmdUpdateDoc.Visible = False
+         cmdUpdateDoc.Enabled = False
+         
+         cmdF601.Visible = False
+         
+         
+   End Select
+   
+   'SubMode
+   Select Case mSubMode
+      Case Initial
+         grdData.Enabled = True
+         
+         lblUnitPrice.ForeColor = CONST_TEXT_BLACK
+         
+         cmdEditItem.Visible = False
+         
+      Case Ready
+         grdData.Enabled = True
+         
+         lblUnitPrice.ForeColor = CONST_TEXT_BLUE
+         
+         cmdEditItem.Visible = True
+         
+         txtUnitPrice.Enabled = True
+         txtFillIn.Enabled = True
+
+         If mCArray.ItemCount > 0 Then
+            cmdEditItem.Enabled = True
+         Else
+            cmdEditItem.Enabled = False
+         End If
+         
+      Case Add
+         grdData.Enabled = False
+         
+         lblUnitPrice.ForeColor = CONST_TEXT_BLUE
+         
+         cmdEditItem.Visible = False
+         
+         txtFillIn.Enabled = True
+         txtUnitPrice.Enabled = True
+         
+   End Select
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "SetLocalMode")
+   err.Raise gErrhandler.LastErrNo, "SetLocalMode", gErrhandler.LastErrMsg
+End Sub
+
+Private Function ValidateMainData() As Boolean
+On Error GoTo ErrHandle
+   
+   Dim i As Integer
+   Dim clsValidateOfficer As clsValidateCboOfficer
+   Set clsValidateOfficer = New clsValidateCboOfficer
+   
+   ValidateMainData = False
+   
+  If Len(Trim$(txtDocNo.Text)) = 0 Then
+      MsgBox GetMsg(Missing_Data, "เอกสารเลขที่"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      If txtDocNo.Enabled Then
+         SmartTab1.Selected(0) = True
+         txtDocNo.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not ValidateMaskedDate(mskDate(0), "วันที่เอกสาร") Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Len(Trim$(mRepairReqID)) = 0 Then
+      MsgBox GetMsg(Missing_Data, "พ.6-01 เลขที่"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      If cmdF601.Enabled Then
+         SmartTab1.Selected(0) = True
+         cmdF601.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   If mCArray.ItemCount = 0 Then
+      MsgBox GetMsg(Missing_Data, "รายการอะไหล่"), vbExclamation, MSG_TITLE_EXCLAMATION
+      SmartTab1.Selected(0) = True
+      If grdData.Enabled Then
+         grdData.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   Else
+      For i = 1 To mCArray.ItemCount
+         If mCArray.data(i, CONST_UNIT_PRICE) = "" Then
+            MsgBox GetMsg(Missing_Data, "ราคาต่อหน่วย"), vbExclamation, MSG_TITLE_EXCLAMATION
+            mSubMode = Edit
+            Call SetLocalMode
+            grdData.row = i
+            Me.Enabled = True
+            SmartTab1.Selected(0) = True
+            If txtUnitPrice.Enabled Then
+               txtUnitPrice.SetFocus
+            End If
+            GoTo BEFORE_EXIT
+         ElseIf CDbl(mCArray.data(i, CONST_UNIT_PRICE)) <= 0 Then
+            MsgBox GetMsg(Invalid_Data, "ราคาต่อหน่วย"), vbExclamation, MSG_TITLE_EXCLAMATION
+            mSubMode = Edit
+            Call SetLocalMode
+            grdData.row = i
+            Me.Enabled = True
+            SmartTab1.Selected(0) = True
+            If txtUnitPrice.Enabled Then
+               txtUnitPrice.SetFocus
+            End If
+            GoTo BEFORE_EXIT
+         End If
+      Next i
+   End If
+   
+   If Len(Trim$(txtSendBy.Text)) = 0 Then
+      MsgBox GetMsg(Missing_Data, "ส่งไปโดย"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      SmartTab1.Selected(1) = True
+      If txtSendBy.Enabled Then
+         txtSendBy.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not ValidateMaskedDate(mskDate(2), "วันที่ส่ง", True, 1) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If DateCompare(mskDate(0).Text, mskDate(2).Text) < 0 Then
+      MsgBox GetMsg(Invalid_Data, "วันที่ส่ง", " วันที่ส่งต้องไม่น้อยกว่าวันที่เอกสาร"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      SmartTab1.Selected(1) = True
+      If mskDate(2).Enabled Then
+         mskDate(2).SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Len(Trim$(cboSendName.Text)) = 0 Then
+      MsgBox GetMsg(Missing_Data, "ชื่อผู้จัดส่ง"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      If cboSendName.Enabled Then
+         SmartTab1.Selected(1) = True
+         cboSendName.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Len(Trim$(txtSendPosition.Text)) = 0 Then
+      MsgBox GetMsg(Missing_Data, "ตำแหน่งผู้จัดส่ง"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      If txtSendPosition.Enabled Then
+         SmartTab1.Selected(1) = True
+         txtSendPosition.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not ValidateMaskedDate(mskDate(3), "วันที่ลงนามผู้จัดส่ง", True, 1) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If DateCompare(mskDate(0).Text, mskDate(3).Text) < 0 Then
+      MsgBox GetMsg(Invalid_Data, "วันที่ลงนามผู้จัดส่ง", " วันที่ลงนามผู้จัดส่งต้องไม่น้อยกว่าวันที่เอกสาร"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      SmartTab1.Selected(1) = True
+      If mskDate(3).Enabled Then
+         mskDate(3).SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Len(Trim$(cboReceiveName.Text)) <> 0 Or Len(Trim$(txtReceivePosition.Text)) <> 0 Then
+      If Len(Trim$(cboReceiveName.Text)) = 0 Then
+         MsgBox GetMsg(Missing_Data, "ชื่อผู้รับ"), vbExclamation, MSG_TITLE_EXCLAMATION
+         Me.Enabled = True
+         SmartTab1.Selected(1) = True
+         If cboReceiveName.Enabled Then
+            cboReceiveName.SetFocus
+         End If
+         GoTo BEFORE_EXIT
+      End If
+      
+      If Len(Trim$(txtReceivePosition.Text)) = 0 Then
+         MsgBox GetMsg(Missing_Data, "ตำแหน่งผู้รับ"), vbExclamation, MSG_TITLE_EXCLAMATION
+         Me.Enabled = True
+         SmartTab1.Selected(1) = True
+         If txtReceivePosition.Enabled Then
+            txtReceivePosition.SetFocus
+         End If
+         GoTo BEFORE_EXIT
+      End If
+   End If
+   
+   If Not ValidateMaskedDate(mskDate(4), "วันที่ลงนามผู้รับ", False, 1) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If mskDate(4).Text <> gConstMskDate Then
+      If DateCompare(mskDate(0).Text, mskDate(4).Text) < 0 Then
+         MsgBox GetMsg(Invalid_Data, "วันที่ลงนามผู้รับ", " วันที่ลงนามผู้รับต้องไม่น้อยกว่าวันที่เอกสาร"), vbExclamation, MSG_TITLE_EXCLAMATION
+         Me.Enabled = True
+         SmartTab1.Selected(1) = True
+         If mskDate(4).Enabled Then
+            mskDate(4).SetFocus
+         End If
+         GoTo BEFORE_EXIT
+      End If
+   End If
+   
+   'Validate Combo Officer
+   Call clsValidateOfficer.AddCombo(cboSendName)
+   Call clsValidateOfficer.AddCombo(cboReceiveName)
+   If Not clsValidateOfficer.Validate Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   ValidateMainData = True
+   
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "ValidateMainData")
+   err.Raise gErrhandler.LastErrNo, "ValidateMainData", gErrhandler.LastErrMsg
+End Function
+
+Private Function ValidateSubData() As Boolean
+On Error GoTo ErrHandle
+
+   ValidateSubData = False
+   
+   If Len(Trim$(txtUnitPrice.Text)) = 0 Then
+      MsgBox GetMsg(Missing_Data, "ราคาต่อหน่วย"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      If txtUnitPrice.Enabled Then
+         SmartTab1.Selected(0) = True
+         txtUnitPrice.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   ElseIf CDbl(txtUnitPrice.Text) <= 0 Then
+      MsgBox GetMsg(Invalid_Data, "ราคาต่อหน่วย"), vbExclamation, MSG_TITLE_EXCLAMATION
+      Me.Enabled = True
+      If txtUnitPrice.Enabled Then
+         SmartTab1.Selected(0) = True
+         txtUnitPrice.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   ValidateSubData = True
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "ValidateSubData")
+   err.Raise gErrhandler.LastErrNo, "ValidateSubData", gErrhandler.LastErrMsg
+End Function
+
+Private Function ValidateMaskedDate(obj As MaskEdBox, name As String, Optional isRequire As Boolean = True, Optional ByVal smartTabIndex As Integer) As Boolean
+On Error GoTo ErrHandle
+   
+   ValidateMaskedDate = False
+   
+   If Not Validate_Date(obj.Text, isRequire, , name) Then
+      Me.Enabled = True
+      If smartTabIndex >= 0 Then SmartTab1.Selected(smartTabIndex) = True
+      If obj.Enabled And obj.Visible Then
+         obj.SetFocus
+      End If
+      GoTo BEFORE_EXIT
+   End If
+   
+   ValidateMaskedDate = True
+   
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "ValidateMaskedDate")
+   err.Raise gErrhandler.LastErrNo, "ValidateMaskedDate", gErrhandler.LastErrMsg
+End Function
+
+Private Sub ClearMainData(Optional ByVal exOption As String)
+On Error GoTo ErrHandle
+
+   Dim obj As control
+   
+   For Each obj In Me
+      If TypeOf obj Is SmartTextBox Then
+         If exOption <> obj.name Then
+            obj.Text = ""
+         End If
+      ElseIf TypeOf obj Is MaskEdBox Then
+         obj.Text = gConstMskDate
+      ElseIf TypeOf obj Is ComboSelect Then
+         obj.Text = ""
+         obj.listindex = -1
+      End If
+   Next
+   
+   mRepairReqID = ""
+   lblStatus.Caption = "สถานะ -"
+   
+   mCArray.Clear
+   mCGridEx.Rebind
+   
+   mMainMode = Initial
+   mSubMode = Initial
+   Call SetMode(Me, mMainMode)
+   Call SetLocalMode
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "ClearMainData")
+   err.Raise gErrhandler.LastErrNo, "ClearMainData", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub ClearSubData()
+On Error GoTo ErrHandle
+   
+   txtMakeCode.Text = ""
+   txtMakeName.Text = ""
+   txtPartTypeCode.Text = ""
+   txtPartTypeName.Text = ""
+   txtPartCode.Text = ""
+   txtPartName.Text = ""
+   txtUnit.Text = ""
+   txtUnitPrice.Text = ""
+   txtQuantity.Text = ""
+   txtTotalPrice.Text = ""
+   txtFillIn.Text = ""
+   
+   mSubMode = Ready
+   Call SetLocalMode
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "ClearSubData")
+   err.Raise gErrhandler.LastErrNo, "ClearSubData", gErrhandler.LastErrMsg
+End Sub
+
+Private Function GetReturn() As Boolean
+On Error GoTo ErrHandle
+
+   Dim lngSin As Long
+   Dim lngSout As Long
+   Dim strServiceName As String
+   Dim lngRetCode As Long
+   Dim strRetMsg As String
+   
+   Dim i As Integer
+   Dim j As Integer
+   Dim lngRowCount As Long
+   Dim lngColCount As Long
+   Dim strTmpRecord As String
+   
+   Dim pData() As String
+   Dim aStart() As Long
+   Dim aString() As String
+   Dim aEof() As Boolean
+   
+   GetReturn = False
+   
+   strServiceName = "E7_GetReturn"
+
+   lngSin = gSASc.SASDAlloc
+   If Not SASDClear(gSASc, lngSin) Then GoTo BEFORE_EXIT
+
+   If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetEquipType) Then
+      GoTo BEFORE_EXIT
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then
+      GoTo BEFORE_EXIT
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "PART_RETURN_ID", mPartReturnID) Then
+      GoTo BEFORE_EXIT
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "DOC_NO", mDocNO) Then
+      GoTo BEFORE_EXIT
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "RETURN_TYPE", RETURN_TYPE_C) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not CallService(gSASc, strServiceName, lngSin, lngSout, CALL_SERVICE_TIMEOUT_TRANSECTION) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not SASDShow_Return_List(gSASc, lngSout, lngRetCode, strRetMsg, True) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If lngRetCode <> RET_OK Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   txtDocNo.Text = SASDGetValue(gSASc, lngSout, "DOC_NO")
+   mPartReturnID = SASDGetValue(gSASc, lngSout, "PART_RET_ID")
+   mskDate(0).Text = UserDateToThai(SASDGetValue(gSASc, lngSout, "DOC_DATE"))
+
+   If SASDGetValue(gSASc, lngSout, "REC_DATE") <> "" Then
+      mskDate(1).Text = UserDateToThai(SASDGetValue(gSASc, lngSout, "REC_DATE"))
+   End If
+
+   txtFromSection.Text = SASDGetValue(gSASc, lngSout, "FROM_SECTION")
+   txtToSection.Text = SASDGetValue(gSASc, lngSout, "TO_SECTION")
+   txtRemark.Text = SASDGetValue(gSASc, lngSout, "REMARK")
+   txtSendBy.Text = SASDGetValue(gSASc, lngSout, "SEND_BY")
+   If SASDGetValue(gSASc, lngSout, "SEND_DATE") <> "" Then
+      mskDate(2).Text = UserDateToThai(SASDGetValue(gSASc, lngSout, "SEND_DATE"))
+   End If
+   cboSendName.TextStamp (SASDGetValue(gSASc, lngSout, "SEND_NAME"))
+   txtSendPosition.Text = SASDGetValue(gSASc, lngSout, "SEND_POSITION")
+   If SASDGetValue(gSASc, lngSout, "SIGN_SEND_DATE") <> "" Then
+      mskDate(3).Text = UserDateToThai(SASDGetValue(gSASc, lngSout, "SIGN_SEND_DATE"))
+   End If
+   cboReceiveName.TextStamp (SASDGetValue(gSASc, lngSout, "RECEIVE_NAME"))
+   txtReceivePosition.Text = SASDGetValue(gSASc, lngSout, "RECEIVE_POSITION")
+   If SASDGetValue(gSASc, lngSout, "SIGN_RECEIVE_DATE") <> "" Then
+      mskDate(4).Text = UserDateToThai(SASDGetValue(gSASc, lngSout, "SIGN_RECEIVE_DATE"))
+   End If
+   mDocSTATUS = SASDGetValue(gSASc, lngSout, "STATUS")
+   lblStatus.Caption = "สถานะ - " & DecodeDocStatus(mDocSTATUS)
+
+   txtCreater.Text = SASDGetValue(gSASc, lngSout, "CREATE_USER")
+   txtCreateDate.Text = UserDateToThai(SASDGetValue(gSASc, lngSout, "CREATE_DATETIME"))
+   txtUpdater.Text = SASDGetValue(gSASc, lngSout, "UPDATE_USER")
+   txtUpdateDate.Text = UserDateToThai(SASDGetValue(gSASc, lngSout, "UPDATE_DATETIME"))
+
+   'Data Detail
+   lngRowCount = val(SASDGetValue(gSASc, lngSout, "ROW_COUNT"))
+   lngColCount = val(SASDGetValue(gSASc, lngSout, "COL_COUNT"))
+   ReDim pData(CONST_COL_COUNT - 1) As String
+   ReDim aStart(CONST_COL_COUNT - 1) As Long
+   ReDim aString(CONST_COL_COUNT - 1) As String
+   ReDim aEof(CONST_COL_COUNT - 1) As Boolean
+
+   For i = 0 To CONST_COL_COUNT - 1
+      aStart(i) = 1
+   Next i
+
+   aString(CONST_SEQUENCE) = ""
+   aString(CONST_PART_ID) = SASDGetValue(gSASc, lngSout, "PART_ID")
+   aString(CONST_PART_CODE) = SASDGetValue(gSASc, lngSout, "PART_CODE")
+   aString(CONST_PART_NAME) = SASDGetValue(gSASc, lngSout, "PART_NAME")
+   aString(CONST_MAKE_CODE) = SASDGetValue(gSASc, lngSout, "MAKE_CODE")
+   aString(CONST_MAKE_NAME) = SASDGetValue(gSASc, lngSout, "MAKE_NAME")
+   aString(CONST_PART_TYPE_CODE) = SASDGetValue(gSASc, lngSout, "PART_TYPE_CODE")
+   aString(CONST_PART_TYPE_NAME) = SASDGetValue(gSASc, lngSout, "PART_TYPE_NAME")
+   aString(CONST_QUANTITY) = SASDGetValue(gSASc, lngSout, "QUANTITY")
+   aString(CONST_UNIT_SHORT_NAME) = SASDGetValue(gSASc, lngSout, "UNIT_SHORT_NAME")
+   aString(CONST_UNIT_PRICE) = SASDGetValue(gSASc, lngSout, "PRICE")
+   aString(CONST_TOTAL_PRICE) = ""
+   aString(CONST_FILL_IN) = SASDGetValue(gSASc, lngSout, "FILL_IN")
+   
+   mCArray.Clear
+
+   For i = 0 To lngRowCount - 1
+
+      pData(CONST_SEQUENCE) = str(i + 1)
+      pData(CONST_PART_ID) = GetParam(aString(CONST_PART_ID), aStart(CONST_PART_ID), aEof(CONST_PART_ID))
+      pData(CONST_PART_CODE) = GetParam(aString(CONST_PART_CODE), aStart(CONST_PART_CODE), aEof(CONST_PART_CODE))
+      pData(CONST_PART_NAME) = GetParam(aString(CONST_PART_NAME), aStart(CONST_PART_NAME), aEof(CONST_PART_NAME))
+      pData(CONST_MAKE_CODE) = GetParam(aString(CONST_MAKE_CODE), aStart(CONST_MAKE_CODE), aEof(CONST_MAKE_CODE))
+      pData(CONST_MAKE_NAME) = GetParam(aString(CONST_MAKE_NAME), aStart(CONST_MAKE_NAME), aEof(CONST_MAKE_NAME))
+      pData(CONST_PART_TYPE_CODE) = GetParam(aString(CONST_PART_TYPE_CODE), aStart(CONST_PART_TYPE_CODE), aEof(CONST_PART_TYPE_CODE))
+      pData(CONST_PART_TYPE_NAME) = GetParam(aString(CONST_PART_TYPE_NAME), aStart(CONST_PART_TYPE_NAME), aEof(CONST_PART_TYPE_NAME))
+      pData(CONST_QUANTITY) = Format_Number(GetParam(aString(CONST_QUANTITY), aStart(CONST_QUANTITY), aEof(CONST_QUANTITY)), 0)
+      pData(CONST_UNIT_SHORT_NAME) = GetParam(aString(CONST_UNIT_SHORT_NAME), aStart(CONST_UNIT_SHORT_NAME), aEof(CONST_UNIT_SHORT_NAME))
+      pData(CONST_UNIT_PRICE) = Format_Number(GetParam(aString(CONST_UNIT_PRICE), aStart(CONST_UNIT_PRICE), aEof(CONST_UNIT_PRICE)))
+      If pData(CONST_UNIT_PRICE) <> "" And pData(CONST_QUANTITY) <> "" Then
+         pData(CONST_TOTAL_PRICE) = Format_Number(str(CDbl(pData(CONST_UNIT_PRICE)) * val(pData(CONST_QUANTITY))))
+      Else
+         pData(CONST_TOTAL_PRICE) = "0.00"
+      End If
+      pData(CONST_FILL_IN) = GetParam(aString(CONST_FILL_IN), aStart(CONST_FILL_IN), aEof(CONST_FILL_IN))
+      
+
+      If Not mCArray.Add(pData) Then
+         GoTo BEFORE_EXIT
+      End If
+
+   Next i
+
+   mCGridEx.Rebind
+   
+   'Relate Detail [E7_REPAIR_REQ]
+   lngRowCount = val(SASDGetValue(gSASc, lngSout, "ROW_COUNT_2"))
+   lngColCount = val(SASDGetValue(gSASc, lngSout, "COL_COUNT_2"))
+   ReDim aStart(lngRowCount - 1) As Long
+   ReDim aEof(lngRowCount - 1) As Boolean
+   
+   For i = 0 To lngRowCount - 1
+      aStart(i) = 1
+   Next i
+   
+   For i = 0 To lngRowCount - 1
+      
+      strTmpRecord = SASDGetValue_Array(gSASc, lngSout, "RECORD_2", i)
+      
+      For j = 0 To lngColCount - 1
+         Select Case j
+            Case CONST_REPAIR_REQ_ID
+               mRepairReqID = GetParam(strTmpRecord, aStart(i), aEof(i))
+            
+            Case CONST_F601_NO
+               txtF601No.Text = GetParam(strTmpRecord, aStart(i), aEof(i))
+            
+            Case CONST_F601_DATE
+               mF601Date = UserDateToThai(GetParam(strTmpRecord, aStart(i), aEof(i)))
+            
+            Case CONST_DOH_NO
+               txtMachineNo.Text = Format_Machine(GetParam(strTmpRecord, aStart(i), aEof(i)))
+            
+         End Select
+      Next j
+   Next i
+   
+   mFlagDocNoOK = True
+   mTmpDocNo = Trim$(txtDocNo.Text)
+   
+   GetReturn = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Call gErrhandler.LogError(MODULE_NAME, "GetReturn")
+   err.Raise gErrhandler.LastErrNo, "GetReturn", gErrhandler.LastErrMsg
+End Function
+
+Private Function GetLastReturnSign() As Boolean
+On Error GoTo ErrHandle
+
+   Dim lngSin As Long
+   Dim lngSout As Long
+
+   Dim strServiceName As String
+   Dim lngRetCode As Long
+   Dim strRetMsg As String
+   
+   GetLastReturnSign = False
+   
+   strServiceName = "E7_GetLastReturnSign"
+
+   lngSin = gSASc.SASDAlloc
+   If Not SASDClear(gSASc, lngSin) Then GoTo BEFORE_EXIT
+
+   If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetEquipType) Then
+      GoTo BEFORE_EXIT
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then
+      GoTo BEFORE_EXIT
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "RETURN_TYPE", RETURN_TYPE_P) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not CallService(gSASc, strServiceName, lngSin, lngSout, CALL_SERVICE_TIMEOUT_TRANSECTION) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   cboSendName.TextStamp (SASDGetValue(gSASc, lngSout, "SEND_NAME"))
+   txtSendPosition.Text = SASDGetValue(gSASc, lngSout, "SEND_POSITION")
+   cboReceiveName.TextStamp (SASDGetValue(gSASc, lngSout, "RECEIVE_NAME"))
+   txtReceivePosition.Text = SASDGetValue(gSASc, lngSout, "RECEIVE_POSITION")
+   
+   GetLastReturnSign = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Call gErrhandler.LogError(MODULE_NAME, "GetLastReturnSign")
+   err.Raise gErrhandler.LastErrNo, "GetLastReturnSign", gErrhandler.LastErrMsg
+End Function
+
+Private Function GetRepairComponent() As Boolean
+On Error GoTo ErrHandle
+   
+   Dim lngSin As Long
+   Dim lngSout As Long
+   
+   Dim i As Integer
+   Dim lngRowCount As Long
+   Dim lngColCount As Long
+   Dim strServiceName As String
+   Dim lngRetCode As Long
+   Dim strRetMsg As String
+   
+   Dim pTotalPice As String
+   Dim pQuantity As String
+   Dim pUnitPrice As Double
+   
+   Dim pData() As String
+   Dim aStart() As Long
+   Dim aString() As String
+   Dim aEof() As Boolean
+   
+   GetRepairComponent = False
+   
+   strServiceName = "E4_GetRepairComponent"
+
+   lngSin = gSASc.SASDAlloc
+   If Not SASDClear(gSASc, lngSin) Then GoTo BEFORE_EXIT
+
+   If Not SASDAddVar(gSASc, lngSin, "REPAIR_REQ_ID", mRepairReqID) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not CallService(gSASc, strServiceName, lngSin, lngSout, CALL_SERVICE_TIMEOUT_TRANSECTION) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not SASDShow_Return_List(gSASc, lngSout, lngRetCode, strRetMsg, True) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   lngRowCount = val(gSASc.SASDGetValue(lngSout, "ROW_COUNT"))
+   lngColCount = val(gSASc.SASDGetValue(lngSout, "COL_COUNT"))
+   ReDim pData(CONST_COL_COUNT - 1) As String
+   ReDim aStart(CONST_COL_COUNT - 1) As Long
+   ReDim aString(CONST_COL_COUNT - 1) As String
+   ReDim aEof(CONST_COL_COUNT - 1) As Boolean
+   
+   For i = 0 To CONST_COL_COUNT - 1
+      aStart(i) = 1
+   Next i
+   
+   aString(CONST_PART_ID) = SASDGetValue(gSASc, lngSout, "PART_ID")
+   aString(CONST_PART_CODE) = SASDGetValue(gSASc, lngSout, "PART_CODE")
+   aString(CONST_PART_NAME) = SASDGetValue(gSASc, lngSout, "PART_NAME")
+   aString(CONST_MAKE_CODE) = SASDGetValue(gSASc, lngSout, "MAKE_CODE")
+   aString(CONST_MAKE_NAME) = SASDGetValue(gSASc, lngSout, "MAKE_NAME")
+   aString(CONST_PART_TYPE_CODE) = SASDGetValue(gSASc, lngSout, "PART_TYPE_CODE")
+   aString(CONST_PART_TYPE_NAME) = SASDGetValue(gSASc, lngSout, "PART_TYPE_NAME")
+   aString(CONST_QUANTITY) = SASDGetValue(gSASc, lngSout, "QUANTITY")
+   aString(CONST_UNIT_SHORT_NAME) = SASDGetValue(gSASc, lngSout, "UNIT_SHORT_NAME")
+   aString(CONST_TOTAL_PRICE) = SASDGetValue(gSASc, lngSout, "TOTAL_PRICE")
+   
+   mCArray.Clear
+   For i = 0 To lngRowCount - 1
+      pTotalPice = Format_Number(GetParam(aString(CONST_TOTAL_PRICE), aStart(CONST_TOTAL_PRICE), aEof(CONST_TOTAL_PRICE)))
+      pQuantity = GetParam(aString(CONST_QUANTITY), aStart(CONST_QUANTITY), aEof(CONST_QUANTITY))
+      
+      pData(CONST_SEQUENCE) = str(i + 1)
+      pData(CONST_PART_ID) = GetParam(aString(CONST_PART_ID), aStart(CONST_PART_ID), aEof(CONST_PART_ID))
+      pData(CONST_PART_CODE) = GetParam(aString(CONST_PART_CODE), aStart(CONST_PART_CODE), aEof(CONST_PART_CODE))
+      pData(CONST_PART_NAME) = GetParam(aString(CONST_PART_NAME), aStart(CONST_PART_NAME), aEof(CONST_PART_NAME))
+      pData(CONST_MAKE_CODE) = GetParam(aString(CONST_MAKE_CODE), aStart(CONST_MAKE_CODE), aEof(CONST_MAKE_CODE))
+      pData(CONST_MAKE_NAME) = GetParam(aString(CONST_MAKE_NAME), aStart(CONST_MAKE_NAME), aEof(CONST_MAKE_NAME))
+      pData(CONST_PART_TYPE_CODE) = GetParam(aString(CONST_PART_TYPE_CODE), aStart(CONST_PART_TYPE_CODE), aEof(CONST_PART_TYPE_CODE))
+      pData(CONST_PART_TYPE_NAME) = GetParam(aString(CONST_PART_TYPE_NAME), aStart(CONST_PART_TYPE_NAME), aEof(CONST_PART_TYPE_NAME))
+      pData(CONST_QUANTITY) = pQuantity
+      
+      If val(pQuantity) <= 0 Then
+         MsgBox GetMsg(Invalid_Data, "จำนวน Component"), vbExclamation, MSG_TITLE_EXCLAMATION
+         Me.Enabled = True
+         mRepairReqID = ""
+         txtF601No.Text = ""
+         txtMachineNo.Text = ""
+         If cmdF601.Enabled And cmdF601.Visible Then
+            cmdF601.SetFocus
+         End If
+         GoTo BEFORE_EXIT
+      End If
+      
+      pData(CONST_UNIT_SHORT_NAME) = GetParam(aString(CONST_UNIT_SHORT_NAME), aStart(CONST_UNIT_SHORT_NAME), aEof(CONST_UNIT_SHORT_NAME))
+      pData(CONST_UNIT_PRICE) = Format_Number(CDbl(pTotalPice) / val(pQuantity))
+      pData(CONST_TOTAL_PRICE) = pTotalPice
+      
+      pData(CONST_FILL_IN) = GetParam(aString(CONST_FILL_IN), aStart(CONST_FILL_IN), aEof(CONST_FILL_IN))
+
+      If Not mCArray.Add(pData) Then
+         GoTo BEFORE_EXIT
+      End If
+   
+   Next i
+   
+   mCGridEx.Rebind
+   
+   GetRepairComponent = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Call gErrhandler.LogError(MODULE_NAME, "GetRepairComponent")
+   err.Raise gErrhandler.LastErrNo, "GetRepairComponent", gErrhandler.LastErrMsg
+End Function
+
+Private Function GetPartInvtory() As Boolean
+On Error GoTo ErrHandle
+
+   Dim i As Long
+   Dim lngSin As Long
+   Dim lngSout As Long
+   Dim strServiceName As String
+   Dim intCount As Integer
+
+   GetPartInvtory = False
+   
+   strServiceName = "E3_GetPartInvtory"
+
+   lngSin = gSASc.SASDAlloc
+
+   If Not SASDClear(gSASc, lngSin) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not SASDAddVar(gSASc, lngSin, "PART_ID", mPartID) Then
+      GoTo BEFORE_EXIT
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then
+      GoTo BEFORE_EXIT
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetType) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not CallService(gSASc, strServiceName, lngSin, lngSout, CALL_SERVICE_TIMEOUT_TRANSECTION) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not SASDShow_Return_Get(gSASc, lngSout) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   intCount = val(SASDGetValue(gSASc, lngSout, "CNT"))
+   If intCount = 0 Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   'เป็น True ในกรณีที่ ข้อมูล CNT > 0  เท่านั้น   นอกนั้น False ทั้งหมด
+   GetPartInvtory = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Call gErrhandler.LogError(MODULE_NAME, "GetPartInvtory")
+   err.Raise gErrhandler.LastErrNo, "GetPartInvtory", gErrhandler.LastErrMsg
+End Function
+
+Private Function InsertReturn() As Boolean
+On Error GoTo ErrHandle
+
+   Dim lngSin As Long
+   Dim lngSout As Long
+   Dim strServiceName As String
+   
+   Dim i As Long
+   Dim Rowcount As Long
+   Dim lngRowCount As Long
+   Dim lngColCount As Long
+   
+   Dim pData() As String
+   Dim aStart() As Long
+   Dim aString() As String
+   Dim aEof() As Boolean
+
+   InsertReturn = False
+   
+   strServiceName = "E7_InsReturn"
+
+   lngSin = gSASc.SASDAlloc
+   If Not SASDClear(gSASc, lngSin) Then
+      GoTo BEFORE_EXIT:
+   End If
+
+   'Add Var
+   If Not SASDAddVar(gSASc, lngSin, "BUDGET_YEAR", GetBudgetYear(mskDate(0).Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetType) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "DOC_NO", Trim$(txtDocNo.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "DOC_DATE", DateDMY2YMD(Trim$(mskDate(0).Text))) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "RETURN_TYPE", RETURN_TYPE_C) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "FROM_SECTION", Trim$(txtFromSection.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "TO_SECTION", Trim$(txtToSection.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "REMARK", Trim$(txtRemark.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "REPAIR_REQ_ID", Trim$(mRepairReqID)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "SEND_BY", Trim$(txtSendBy.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "SEND_DATE", DateDMY2YMD(Trim$(mskDate(2).Text))) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "SEND_NAME", Trim$(cboSendName.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "SEND_POSITION", Trim$(txtSendPosition.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "SIGN_SEND_DATE", DateDMY2YMD(Trim$(mskDate(3).Text))) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "RECEIVE_NAME", Trim$(cboReceiveName.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "RECEIVE_POSITION", Trim$(txtReceivePosition.Text)) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If mskDate(4).Text <> gConstMskDate Then
+      If Not SASDAddVar(gSASc, lngSin, "SIGN_RECEIVE_DATE", DateDMY2YMD(Trim$(mskDate(4).Text))) Then
+         GoTo BEFORE_EXIT:
+      End If
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "STATUS", CONST_STATUS_O) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "USER_NAME", gUser.UserName) Then
+      GoTo BEFORE_EXIT:
+   End If
+
+   Rowcount = 0
+   For i = 1 To mCArray.ItemCount
+         If Not SASDAddVar_Array(gSASc, lngSin, "PART_ID", mCArray.data(i, CONST_PART_ID), Rowcount) Then GoTo BEFORE_EXIT
+         If Not SASDAddVar_Array(gSASc, lngSin, "QUANTITY", Format_Number(mCArray.data(i, CONST_QUANTITY), 0, False), Rowcount) Then GoTo BEFORE_EXIT
+         If Not SASDAddVar_Array(gSASc, lngSin, "PRICE", Format_Number(mCArray.data(i, CONST_UNIT_PRICE), , False), Rowcount) Then GoTo BEFORE_EXIT
+         If Not SASDAddVar_Array(gSASc, lngSin, "PART_PAY_ID", "", Rowcount) Then GoTo BEFORE_EXIT
+         If Not SASDAddVar_Array(gSASc, lngSin, "PAY_QTY", "", Rowcount) Then GoTo BEFORE_EXIT
+         If Not SASDAddVar_Array(gSASc, lngSin, "REC_TYPE", "", Rowcount) Then GoTo BEFORE_EXIT
+         If Not SASDAddVar_Array(gSASc, lngSin, "FILL_IN", mCArray.data(i, CONST_FILL_IN), Rowcount) Then GoTo BEFORE_EXIT
+         Rowcount = Rowcount + 1
+   Next i
+
+   If Not SASDAddVar(gSASc, lngSin, "PART_ID_CNT", Trim$(str(Rowcount))) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "REPAIR_REQ_ID", mRepairReqID) Then
+      GoTo BEFORE_EXIT:
+   End If
+
+   'Call Service
+   If Not CallService(gSASc, strServiceName, lngSin, lngSout, CALL_SERVICE_TIMEOUT_TRANSECTION) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not SASDShow_Return_Insert(gSASc, lngSout) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   mPartReturnID = SASDGetValue(gSASc, lngSout, "PART_RETURN_ID")
+   
+   InsertReturn = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Call gErrhandler.LogError(MODULE_NAME, "InsertReturn")
+   err.Raise gErrhandler.LastErrNo, "InsertReturn", gErrhandler.LastErrMsg
+End Function
+
+Private Function InsertInventory() As Boolean
+On Error GoTo ErrHandle
+
+   Dim lngSin As Long
+   Dim lngSout As Long
+   Dim strServiceName As String
+
+   InsertInventory = False
+   
+   strServiceName = "E6_InsInventory"
+
+   lngSin = gSASc.SASDAlloc
+   If Not SASDClear(gSASc, lngSin) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not SASDAddVar(gSASc, lngSin, "PART_ID", mPartID) Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetType) Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSASc, lngSin, "LAST_JOURNAL", DateDMY2YMD(CONST_INITIAL_DATE)) Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSASc, lngSin, "BAL_FORWARD", 0) Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSASc, lngSin, "TOT_STOCK", 0) Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSASc, lngSin, "STATUS", "Y") Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSASc, lngSin, "USER_NAME", gUser.UserName) Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then GoTo BEFORE_EXIT
+
+   If Not CallService(gSASc, strServiceName, lngSin, lngSout, CALL_SERVICE_TIMEOUT_TRANSECTION, Add_Data_Fail) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not SASDShow_Return_Insert(gSASc, lngSout) Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   InsertInventory = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Call gErrhandler.LogError(MODULE_NAME, "AddData")
+   err.Raise gErrhandler.LastErrNo, "AddData", gErrhandler.LastErrMsg
+End Function
+
+Private Function UpdateReturn() As Boolean
+On Error GoTo ErrHandle
+
+   Dim lngSin As Long
+   Dim lngSout As Long
+   Dim strServiceName As String
+   
+   Dim i As Long
+   Dim Rowcount As Long
+   Dim lngRowCount As Long
+   Dim lngColCount As Long
+   
+   Dim pData() As String
+   Dim aStart() As Long
+   Dim aString() As String
+   Dim aEof() As Boolean
+
+   UpdateReturn = False
+   
+   strServiceName = "E7_UpdReturn"
+
+   lngSin = gSASc.SASDAlloc
+   If Not SASDClear(gSASc, lngSin) Then
+      GoTo BEFORE_EXIT:
+   End If
+
+   'Add Var
+   Select Case mServiceOption
+      'แก้ไข
+      Case CONST_SERVICE_OPTION_E
+         If Not SASDAddVar(gSASc, lngSin, "SERVICE_OPTION", CONST_SERVICE_OPTION_E) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "PART_RETURN_ID", mPartReturnID) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "BUDGET_YEAR", GetBudgetYear(mskDate(0).Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetType) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "DOC_NO", Trim$(txtDocNo.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "DOC_DATE", DateDMY2YMD(Trim$(mskDate(0).Text))) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If mskDate(1).Text <> gConstMskDate Then
+            If Not SASDAddVar(gSASc, lngSin, "REC_DATE", DateDMY2YMD(Trim$(mskDate(1).Text))) Then
+               GoTo BEFORE_EXIT:
+            End If
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "RETURN_TYPE", RETURN_TYPE_C) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "FROM_SECTION", Trim$(txtFromSection.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "TO_SECTION", Trim$(txtToSection.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "REMARK", Trim$(txtRemark.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "REPAIR_REQ_ID", Trim$(mRepairReqID)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "SEND_BY", Trim$(txtSendBy.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "SEND_DATE", DateDMY2YMD(Trim$(mskDate(2).Text))) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "SEND_NAME", Trim$(cboSendName.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "SEND_POSITION", Trim$(txtSendPosition.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "SIGN_SEND_DATE", DateDMY2YMD(Trim$(mskDate(3).Text))) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "RECEIVE_NAME", Trim$(cboReceiveName.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "RECEIVE_POSITION", Trim$(txtReceivePosition.Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If mskDate(4).Text <> gConstMskDate Then
+            If Not SASDAddVar(gSASc, lngSin, "SIGN_RECEIVE_DATE", DateDMY2YMD(Trim$(mskDate(4).Text))) Then
+               GoTo BEFORE_EXIT:
+            End If
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "STATUS", mDocSTATUS) Then
+            GoTo BEFORE_EXIT:
+         End If
+
+          If Not SASDAddVar(gSASc, lngSin, "USER_NAME", gUser.UserName) Then
+            GoTo BEFORE_EXIT:
+         End If
+
+         Rowcount = 0
+         For i = 1 To mCArray.ItemCount
+               If Not SASDAddVar_Array(gSASc, lngSin, "PART_ID", mCArray.data(i, CONST_PART_ID), Rowcount) Then GoTo BEFORE_EXIT
+               If Not SASDAddVar_Array(gSASc, lngSin, "QUANTITY", Format_Number(mCArray.data(i, CONST_QUANTITY), 0, False), Rowcount) Then GoTo BEFORE_EXIT
+               If Not SASDAddVar_Array(gSASc, lngSin, "PRICE", Format_Number(mCArray.data(i, CONST_UNIT_PRICE), , False), Rowcount) Then GoTo BEFORE_EXIT
+               If Not SASDAddVar_Array(gSASc, lngSin, "PART_PAY_ID", "", Rowcount) Then GoTo BEFORE_EXIT
+               If Not SASDAddVar_Array(gSASc, lngSin, "PAY_QTY", mCArray.data(i, CONST_QUANTITY), Rowcount) Then GoTo BEFORE_EXIT
+               If Not SASDAddVar_Array(gSASc, lngSin, "REC_TYPE", "", Rowcount) Then GoTo BEFORE_EXIT
+               If Not SASDAddVar_Array(gSASc, lngSin, "FILL_IN", mCArray.data(i, CONST_FILL_IN), Rowcount) Then GoTo BEFORE_EXIT
+               Rowcount = Rowcount + 1
+         Next i
+
+         If Not SASDAddVar(gSASc, lngSin, "PART_CNT", Trim$(str(Rowcount))) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "REPAIR_REQ_ID", mRepairReqID) Then
+      GoTo BEFORE_EXIT:
+   End If
+
+      'ส่งคลังพัสดุ
+      Case CONST_SERVICE_OPTION_S
+         If Not SASDAddVar(gSASc, lngSin, "SERVICE_OPTION", CONST_SERVICE_OPTION_S) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "BUDGET_YEAR", GetBudgetYear(mskDate(0).Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetType) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "PART_RETURN_ID", mPartReturnID) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "DOC_DATE", DateDMY2YMD(Trim$(mskDate(0).Text))) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "STATUS", mDocSTATUS) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "USER_NAME", gUser.UserName) Then
+            GoTo BEFORE_EXIT:
+         End If
+
+      'ยกเลิกส่งคลังพัสดุ
+      Case CONST_SERVICE_OPTION_C
+         If Not SASDAddVar(gSASc, lngSin, "SERVICE_OPTION", CONST_SERVICE_OPTION_C) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "BUDGET_YEAR", GetBudgetYear(mskDate(0).Text)) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetType) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "PART_RETURN_ID", mPartReturnID) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "DOC_DATE", DateDMY2YMD(Trim$(mskDate(0).Text))) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "STATUS", mDocSTATUS) Then
+            GoTo BEFORE_EXIT:
+         End If
+         If Not SASDAddVar(gSASc, lngSin, "USER_NAME", gUser.UserName) Then
+            GoTo BEFORE_EXIT:
+         End If
+
+   End Select
+
+
+   'Call Service
+   If Not CallService(gSASc, strServiceName, lngSin, lngSout, CALL_SERVICE_TIMEOUT_TRANSECTION) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not SASDShow_Return_Update(gSASc, lngSout) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   Select Case mServiceOption
+      Case CONST_SERVICE_OPTION_S
+         mDocSTATUS = CONST_STATUS_S
+         lblStatus.Caption = "สถานะ - " & DecodeDocStatus(mDocSTATUS)
+
+      Case CONST_SERVICE_OPTION_C
+         mDocSTATUS = CONST_STATUS_O
+         lblStatus.Caption = "สถานะ - " & DecodeDocStatus(mDocSTATUS)
+
+   End Select
+   
+   UpdateReturn = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Call gErrhandler.LogError(MODULE_NAME, "UpdateReturn")
+   err.Raise gErrhandler.LastErrNo, "UpdateReturn", gErrhandler.LastErrMsg
+End Function
+
+Private Function DeleteReturn() As Boolean
+On Error GoTo ErrHandle
+
+   Dim lngSin As Long
+   Dim lngSout As Long
+   Dim lngRetCode As Long
+   Dim strRetMsg As String
+   
+   Dim i As Long
+   Dim strServiceName As String
+   
+   DeleteReturn = False
+   
+   strServiceName = "E7_DelReturn"
+
+   lngSin = gSASc.SASDAlloc
+   If Not SASDClear(gSASc, lngSin) Then
+      GoTo BEFORE_EXIT:
+   End If
+
+   If Not SASDAddVar(gSASc, lngSin, "PART_RETURN_ID", mPartReturnID) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "ORG_ID", gUser.ORG_ID) Then
+      GoTo BEFORE_EXIT:
+   End If
+   If Not SASDAddVar(gSASc, lngSin, "BUDGET_TYPE", gCurrBudgetType) Then
+      GoTo BEFORE_EXIT:
+   End If
+
+
+   If Not CallService(gSASc, strServiceName, lngSin, lngSout, CALL_SERVICE_TIMEOUT_TRANSECTION) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not SASDShow_Return_None(gSASc, lngSout, lngRetCode, strRetMsg) Then
+      GoTo BEFORE_EXIT
+   End If
+
+   If lngRetCode <> RET_OK Then
+      GoTo BEFORE_EXIT
+   End If
+   
+   DeleteReturn = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSASc, lngSin, lngSout)
+   Call gErrhandler.LogError(MODULE_NAME, "DeleteReturn")
+   err.Raise gErrhandler.LastErrNo, "DeleteReturn", gErrhandler.LastErrMsg
+End Function
+
+Private Function DecodeDocStatus(Status As String)
+On Error GoTo ErrHandle
+
+   Select Case Status
+      Case CONST_STATUS_O
+         DecodeDocStatus = "จัดทำเอกสาร"
+         
+      Case CONST_STATUS_S
+         DecodeDocStatus = "ส่งคลังพัสดุ"
+         
+      Case CONST_STATUS_C
+         DecodeDocStatus = "รับแล้ว"
+         
+   End Select
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "DecodeDocStatus")
+   err.Raise gErrhandler.LastErrNo, "DecodeDocStatus", gErrhandler.LastErrMsg
+End Function

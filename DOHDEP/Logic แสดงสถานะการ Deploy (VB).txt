@@ -1,0 +1,15 @@
+Logic แสดงสถานะการ Deploy (VB)
+
+if INSTALLED_STATUS = 'Y' then
+   "ติดตั้งแล้ว"
+else if len(COL_DEPLOY_FINISH_DTM) > 0 then
+   "Deploy เสร็จแล้ว"
+else if len(COL_DEPLOY_START_DTM) > 0 then
+   "กำลัง Deploy"
+else
+   if COL_DEPLOY_FLAG = 'Y' then
+      "พร้อม Deploy"
+   else if COL_DEPLOY_FLAG = 'N' then
+      "ไม่อยู่ใน Node List"
+   end
+end

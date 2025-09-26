@@ -1,0 +1,1203 @@
+VERSION 5.00
+Object = "{E684D8A3-716C-4E59-AA94-7144C04B0074}#1.1#0"; "GridEX20.ocx"
+Object = "{F9043C88-F6F2-101A-A3C9-08002B2F49FB}#1.2#0"; "COMDLG32.OCX"
+Begin VB.Form frmACCS445 
+   BackColor       =   &H80000014&
+   BorderStyle     =   0  'None
+   Caption         =   "Form1"
+   ClientHeight    =   7455
+   ClientLeft      =   0
+   ClientTop       =   0
+   ClientWidth     =   11925
+   LinkTopic       =   "Form1"
+   LockControls    =   -1  'True
+   MaxButton       =   0   'False
+   MinButton       =   0   'False
+   ScaleHeight     =   7455
+   ScaleWidth      =   11925
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   3  'Windows Default
+   Begin VB.Frame Frame2 
+      BackColor       =   &H00FFFFFF&
+      Height          =   615
+      Left            =   1320
+      TabIndex        =   24
+      Top             =   6450
+      Width           =   6495
+      Begin VB.CheckBox chkToFile 
+         BackColor       =   &H00FFFFFF&
+         Caption         =   "นำลง File :"
+         Height          =   255
+         Left            =   120
+         TabIndex        =   26
+         Top             =   210
+         Width           =   1060
+      End
+      Begin VB.CommandButton cmdToFile 
+         Caption         =   "..."
+         Height          =   315
+         Left            =   6000
+         TabIndex        =   25
+         Top             =   180
+         Width           =   375
+      End
+      Begin EMS.SmartTextBox txtToFile 
+         Height          =   315
+         Left            =   1200
+         TabIndex        =   27
+         Top             =   180
+         Width           =   4770
+         _ExtentX        =   8414
+         _ExtentY        =   556
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableForeColor=   0
+         MaxValue        =   0
+         MaxLength       =   0
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         Id              =   ""
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+   End
+   Begin VB.CommandButton cmdExit 
+      Caption         =   "ออก"
+      Height          =   375
+      Left            =   10455
+      TabIndex        =   12
+      Top             =   6570
+      Width           =   1230
+   End
+   Begin VB.CommandButton cmdPrint 
+      Caption         =   "พิมพ์"
+      Height          =   375
+      Left            =   0
+      TabIndex        =   23
+      Top             =   6600
+      Width           =   1230
+   End
+   Begin VB.Frame Frame4 
+      BackColor       =   &H00FFFFFF&
+      Caption         =   "เงื่อนไขการค้นหา"
+      Height          =   1460
+      Left            =   0
+      TabIndex        =   13
+      Top             =   0
+      Width           =   11685
+      Begin VB.CommandButton cmdSearch 
+         Caption         =   "ค้นหา"
+         Height          =   375
+         Left            =   10290
+         TabIndex        =   9
+         Top             =   240
+         Width           =   1230
+      End
+      Begin VB.CommandButton cmdClear 
+         Caption         =   "ล้างเงื่อนไข"
+         Height          =   375
+         Left            =   10290
+         TabIndex        =   10
+         Top             =   660
+         Width           =   1230
+      End
+      Begin VB.ComboBox cboSurveyType 
+         Height          =   315
+         Left            =   1590
+         Style           =   2  'Dropdown List
+         TabIndex        =   0
+         Top             =   240
+         Width           =   3630
+      End
+      Begin VB.ComboBox cboStatus 
+         Height          =   315
+         Left            =   6930
+         Style           =   2  'Dropdown List
+         TabIndex        =   4
+         Top             =   240
+         Width           =   1875
+      End
+      Begin EMS.SmartTextBox txtSurveyName 
+         Height          =   315
+         Left            =   1590
+         TabIndex        =   3
+         Top             =   960
+         Width           =   3615
+         _ExtentX        =   6376
+         _ExtentY        =   556
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   16777215
+         DisableForeColor=   0
+         MaxLength       =   100
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         Id              =   ""
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtDeprec_ACCR 
+         Height          =   315
+         Index           =   0
+         Left            =   6930
+         TabIndex        =   7
+         Top             =   960
+         Width           =   1425
+         _ExtentX        =   2514
+         _ExtentY        =   556
+         Alignment       =   1
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   16777215
+         DisableForeColor=   0
+         InputStyle      =   2
+         MaxValue        =   9999999999999.99
+         MaxLength       =   20
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         Id              =   ""
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtDeprec_ACCR 
+         Height          =   315
+         Index           =   1
+         Left            =   8655
+         TabIndex        =   8
+         Top             =   960
+         Width           =   1425
+         _ExtentX        =   2514
+         _ExtentY        =   556
+         Alignment       =   1
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   16777215
+         DisableForeColor=   0
+         InputStyle      =   2
+         MaxValue        =   9999999999999.99
+         MaxLength       =   20
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         Id              =   ""
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtSurveyNo 
+         Height          =   315
+         Index           =   0
+         Left            =   1590
+         TabIndex        =   1
+         Top             =   600
+         Width           =   1620
+         _ExtentX        =   2858
+         _ExtentY        =   556
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableForeColor=   16777215
+         MaxLength       =   20
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         Id              =   ""
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtAssetNet 
+         Height          =   315
+         Index           =   0
+         Left            =   6930
+         TabIndex        =   5
+         Top             =   600
+         Width           =   1425
+         _ExtentX        =   2514
+         _ExtentY        =   556
+         Alignment       =   1
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   16777215
+         DisableForeColor=   0
+         InputStyle      =   2
+         MaxValue        =   9999999999999.99
+         MaxLength       =   20
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         Id              =   ""
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtAssetNet 
+         Height          =   315
+         Index           =   1
+         Left            =   8655
+         TabIndex        =   6
+         Top             =   600
+         Width           =   1425
+         _ExtentX        =   2514
+         _ExtentY        =   556
+         Alignment       =   1
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableBackColor=   16777215
+         DisableForeColor=   0
+         InputStyle      =   2
+         MaxValue        =   9999999999999.99
+         MaxLength       =   20
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         Id              =   ""
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin EMS.SmartTextBox txtSurveyNo 
+         Height          =   315
+         Index           =   1
+         Left            =   3585
+         TabIndex        =   2
+         Top             =   600
+         Width           =   1620
+         _ExtentX        =   2858
+         _ExtentY        =   556
+         BorderStyle     =   0
+         BorderColor     =   0
+         DisableForeColor=   16777215
+         MaxLength       =   20
+         ScrollBars      =   0
+         TabOnEnter      =   0   'False
+         Text            =   ""
+         Id              =   ""
+         FixLength       =   0
+         BeginProperty TextFont {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+            Name            =   "MS Sans Serif"
+            Size            =   8.25
+            Charset         =   222
+            Weight          =   400
+            Underline       =   0   'False
+            Italic          =   0   'False
+            Strikethrough   =   0   'False
+         EndProperty
+      End
+      Begin VB.Label lblOfName 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackColor       =   &H00FFFFFF&
+         Caption         =   "ชื่อครุภัณฑ์"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   720
+         TabIndex        =   22
+         Top             =   1050
+         Width           =   750
+      End
+      Begin VB.Label lblDeprec 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "ค่าเสื่อมสะสม"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   5910
+         TabIndex        =   21
+         Top             =   1020
+         Width           =   900
+      End
+      Begin VB.Label Label8 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "ถึง"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   8415
+         TabIndex        =   20
+         Top             =   1020
+         Width           =   180
+      End
+      Begin VB.Label lblSurveyType 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackColor       =   &H00FFFFFF&
+         Caption         =   "ประเภทครุภัณฑ์"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   360
+         TabIndex        =   19
+         Top             =   300
+         Width           =   1110
+      End
+      Begin VB.Label lblSyrveyNo 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackColor       =   &H00FFFFFF&
+         Caption         =   "หมายเลขครุภัณฑ์"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   270
+         TabIndex        =   18
+         Top             =   645
+         Width           =   1200
+      End
+      Begin VB.Label Label6 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "ถึง"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   8415
+         TabIndex        =   17
+         Top             =   660
+         Width           =   180
+      End
+      Begin VB.Label lblAssetNet 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "มูลค่าสินทรัพย์สุทธิ"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   5520
+         TabIndex        =   16
+         Top             =   660
+         Width           =   1290
+      End
+      Begin VB.Label Label13 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackColor       =   &H00FFFFFF&
+         Caption         =   "สถานะ"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   6345
+         TabIndex        =   15
+         Top             =   300
+         Width           =   465
+      End
+      Begin VB.Label Label14 
+         Alignment       =   1  'Right Justify
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "ถึง"
+         ForeColor       =   &H00000000&
+         Height          =   195
+         Left            =   3300
+         TabIndex        =   14
+         Top             =   660
+         Width           =   180
+      End
+   End
+   Begin MSComDlg.CommonDialog cmdDialog 
+      Left            =   7920
+      Top             =   6510
+      _ExtentX        =   847
+      _ExtentY        =   847
+      _Version        =   393216
+      Filter          =   "*.txt"
+   End
+   Begin GridEX20.GridEX grdData 
+      Height          =   4965
+      Left            =   0
+      TabIndex        =   11
+      Top             =   1470
+      Width           =   11685
+      _ExtentX        =   20611
+      _ExtentY        =   8758
+      Version         =   "2.0"
+      BoundColumnIndex=   ""
+      ReplaceColumnIndex=   ""
+      HeaderStyle     =   3
+      MethodHoldFields=   -1  'True
+      AllowEdit       =   0   'False
+      BorderStyle     =   3
+      GroupByBoxVisible=   0   'False
+      RowHeaders      =   -1  'True
+      DataMode        =   99
+      ColumnHeaderHeight=   285
+      IntProp1        =   0
+      IntProp2        =   0
+      IntProp7        =   0
+      FormatStylesCount=   7
+      FormatStyle(1)  =   "frmACCS445.frx":0000
+      FormatStyle(2)  =   "frmACCS445.frx":015C
+      FormatStyle(3)  =   "frmACCS445.frx":020C
+      FormatStyle(4)  =   "frmACCS445.frx":02C0
+      FormatStyle(5)  =   "frmACCS445.frx":0398
+      FormatStyle(6)  =   "frmACCS445.frx":0450
+      FormatStyle(7)  =   "frmACCS445.frx":0530
+      ImageCount      =   0
+      PrinterProperties=   "frmACCS445.frx":0550
+   End
+End
+Attribute VB_Name = "frmACCS445"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Explicit
+
+Private mLock As clsLockUI
+Private Const MODULE_NAME = "frmACCS445"
+Private Const SCREEN_ID = "ACCS445"
+Private Const TITLE_NAME = "สืบค้นข้อมูลทะเบียนสินทรัพย์ กลุ่มครุภัณฑ์สำรวจ"
+Private CountAct As Long
+Private Const FilterPic = "CSV (*.csv)|*.csv|Text (*.txt)|*.txt"
+
+Private Const TEXT_CBO_STATUS_FOR_USE = "ใช้งาน"
+Private Const TEXT_CBO_STATUS_FOR_SELL = "จำหน่าย"
+Private Const TEXT_CBO_STATUS_FOR_ALL = "ทั้งหมด"
+
+'GRID1
+Private Enum COL
+      C_NO
+      C_ORG_NAME
+      C_SURVEY_NO
+      C_ASSET_SURVEY_NAME
+      C_PRICE
+      C_RECIEVE_DATE
+      C_USEFUL_LIFE
+      C_DEPREC_VALUE
+      C_DEPREC_YEAR
+      C_DEPREC_ACCR
+      C_ASSET_NET_VALUE
+      C_ASSET_STATUS
+      C_COUNT
+End Enum
+
+Private pDataSurvey() As OffEqType
+Private mCGridEX As CGridEX
+Private mCArray As CgrdArray
+Dim blnEOF As Boolean
+
+Private Sub cboSurveyType_Click()
+On Error GoTo ErrHandle
+
+'   If cboSurveyType.Text = TEXT_CBO_STATUS_FOR_ALL Then
+'      txtSurveyNo(0).Text = ""
+'      txtSurveyNo(1).Text = ""
+'      txtSurveyNo(0).Locked = True
+'      txtSurveyNo(1).Locked = True
+'   Else
+'      txtSurveyNo(0).Locked = False
+'      txtSurveyNo(1).Locked = False
+'   End If
+   
+   txtSurveyNo(0).Text = ""
+   txtSurveyNo(1).Text = ""
+   Call ClearGrid
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "cboSurveyType_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cboStatus_Click()
+On Error GoTo ErrHandle
+
+   Call ClearGrid
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "cboStatus_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub chkToFile_Click()
+On Error GoTo ErrHandle
+   If Not mLock.lockUI Then
+      Exit Sub
+   End If
+
+   Call SetEnable
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "chkToFile_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdClear_Click()
+On Error GoTo ErrHandle
+   
+   Call ClearField
+   Call SetEnable
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "cmdClear_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdExit_Click()
+On Error GoTo ErrHandle
+
+   Call DoExit
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "cmdExit_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdPrint_Click()
+On Error GoTo ErrHandle
+   
+   Dim mErrCode As Long
+   Dim cls As clsPrintGrid
+   Dim sCondition As String
+   
+   Set cls = New clsPrintGrid
+   
+   Load frmPreview
+
+   Set cls.VSPrinter = frmPreview.mSVSP
+   Set cls.InitGrid = mCGridEX
+   cls.set_SCREEN_ID = SCREEN_ID
+   cls.set_TITLE_NAME = TITLE_NAME
+   cls.SET_ORIENTATION = orLandscape
+   
+   sCondition = "เงื่อนไข: "
+   sCondition = IIf(Len(cboSurveyType.Text) > 0, lblSurveyType.Caption & " : " & cboSurveyType.Text, "")
+   If Len(txtSurveyNo(0).Text) > 0 Then
+      sCondition = sCondition & " หมายเลขครุภัณฑ์ : " & txtSurveyNo(0).Text & IIf(txtSurveyNo(1).Text <> txtSurveyNo(0).Text, " ถึง " & txtSurveyNo(1).Text, "")
+   End If
+   sCondition = sCondition & IIf(Len(txtSurveyName.Text) > 0, " ชื่อครุภัณฑ์ : " & txtSurveyName.Text, "")
+   If Len(txtDeprec_ACCR(0).Text) > 0 Then
+      sCondition = sCondition & " ค่าเสื่อมสะสม : " & txtDeprec_ACCR(0).Text & IIf(txtDeprec_ACCR(0).Text = txtDeprec_ACCR(1).Text, "", "-" & txtDeprec_ACCR(1).Text)
+   End If
+   If Len(txtAssetNet(0).Text) > 0 Then
+      sCondition = sCondition & " มูลค่าสินทรัพย์สุทธิ : " & txtAssetNet(0).Text & IIf(txtAssetNet(0).Text = txtAssetNet(1).Text, "", "-" & txtAssetNet(1).Text)
+   End If
+   cls.set_CONDITION = sCondition
+   
+   If chkToFile.value Then
+      If Not ValidateFileName(Trim$(txtToFile.Text)) Then Unload frmPreview: GoTo BEFORE_EXIT
+      frmPreview.mSVSP.SaveFile = True
+      frmPreview.mSVSP.FileName = Trim$(txtToFile.Text)
+      Call frmPreview.mSVSP.OpenSaveFile
+   Else
+      frmPreview.mSVSP.SaveFile = False
+   End If
+
+   If Not cls.Previews(mErrCode) Then GoTo BEFORE_EXIT
+    
+   Call Openform_Child(frmPreview, frmMain.hwnd, True)
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "cmdPrint_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+
+End Sub
+
+Private Sub cmdToFile_Click()
+On Error GoTo ErrHandle
+   If Not mLock.lockUI Then
+      Exit Sub
+   End If
+
+   Call SelectFile
+   
+   DoEvents
+   frmMain.cStatusBar1.FormNo = SCREEN_ID
+   frmMain.lblScreenName.Caption = TITLE_NAME
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdToFile_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub SelectFile()
+On Error GoTo ErrHandle
+Dim PathName As String
+
+   cmdDialog.FileName = ""
+   cmdDialog.DialogTitle = "ระบุชื่อ File"
+   cmdDialog.InitDir = gAppPathReport
+   cmdDialog.DefaultExt = "txt"
+   cmdDialog.Flags = cdlOFNOverwritePrompt
+   cmdDialog.Filter = FilterPic
+   cmdDialog.FilterIndex = 1
+   cmdDialog.ShowSave
+   PathName = cmdDialog.FileName
+   
+   If PathName = "" Then
+      txtToFile.Text = ""
+      chkToFile.value = Unchecked
+      GoTo BEFORE_EXIT
+   Else
+      txtToFile.Text = PathName
+   End If
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "SelectFile")
+   Err.Raise gErrhandler.LastErrNo, "SelectFile", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub cmdSearch_Click()
+On Error GoTo ErrHandle
+   If Not mLock.lockUI Then
+      Exit Sub
+   End If
+   
+   If Not validateData Then GoTo BEFORE_EXIT
+   If Not LoadData Then GoTo BEFORE_EXIT
+   Call SetEnable
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdSearch_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub Form_Activate()
+On Error GoTo ErrHandle
+   If Not mLock.lockUI Then
+      Exit Sub
+   End If
+
+   frmMain.lblScreenName.Caption = TITLE_NAME
+   frmMain.cStatusBar1.FormNo = SCREEN_ID
+  
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Activate")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub Form_Load()
+On Error GoTo ErrHandle
+   Set mLock = New clsLockUI
+   Call mLock.init(Me)
+   If Not mLock.lockUI Then
+      Exit Sub
+   End If
+   Set mCGridEX = New CGridEX
+   Set mCArray = New CgrdArray
+   
+   Me.tag = SCREEN_ID
+
+   Call InitForm_Style(Me, True, True)
+   Call InitGrid
+   Call LoadCboData
+   Call SetEnable
+  
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Load")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub SetEnable()
+On Error GoTo ErrHandle
+
+   If grdData.rowCount <= 0 Then
+'      grdData.Enabled = False
+      cmdPrint.Enabled = False
+      chkToFile.value = Unchecked
+      chkToFile.Enabled = False
+   Else
+'      grdData.Enabled = True
+      cmdPrint.Enabled = True
+      chkToFile.Enabled = True
+   End If
+   
+   If chkToFile.value = checked Then
+      cmdToFile.Enabled = True
+      txtToFile.Locked = False
+      txtToFile.Text = gAppPathReport & SCREEN_ID & ".csv"
+   Else
+      cmdToFile.Enabled = False
+      txtToFile.Text = ""
+      txtToFile.Locked = True
+   End If
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "SetEnable")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub DoExit()
+On Error GoTo ErrHandle
+   Unload Me
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "DoExit")
+   Err.Raise gErrhandler.LastErrNo, "DoExit", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub InitGrid()
+On Error GoTo ErrHandle
+Dim m_ColCount As Long
+Dim m_GXColumns() As GXColumn
+Dim m_TotalWidth As Long
+Set mCGridEX = New CGridEX
+Set mCArray = New CgrdArray
+   Call Grid_Init_Default(grdData, False, True, True)
+   
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ลำดับ", 2, jgexAlignCenter)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ศูนย์เครื่องจักรกล", 8, jgexAlignLeft)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "หมายเลขครุภัณฑ์", 5, jgexAlignCenter)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ชื่อครุภัณฑ์", 7, jgexAlignLeft)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ราคาซื้อ", 4, jgexAlignRight)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "วันที่ได้มา", 4, jgexAlignCenter)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "อายุการใช้งาน", 3, jgexAlignCenter)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ค่าเสื่อมประจำเดือน", 4, jgexAlignRight)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ค่าเสื่อมประจำปี", 4, jgexAlignRight)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "ค่าเสื่อมสะสม", 4, jgexAlignRight)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "มูลค่าสินทรัพย์สุทธิ", 4, jgexAlignRight)
+   Call AddGridColumn(m_GXColumns, m_ColCount, jgexText, jgexEditNone, "สถานะ", 3, jgexAlignCenter)
+   m_TotalWidth = 30
+   Call CrateGrid(grdData, m_GXColumns, m_TotalWidth, 300)
+   Call mCArray.init(COL.C_COUNT)
+   Call mCGridEX.InitObject(grdData, mCArray, , False)
+   
+   mCGridEX.AutoSortColumn = False
+   mCGridEX.NotColumnResize = True
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "InitGrid")
+   Err.Raise gErrhandler.LastErrNo, "InitGrid", gErrhandler.LastErrMsg
+End Sub
+
+Private Function LoadData() As Boolean
+On Error GoTo ErrHandle
+Dim pSASD As Long
+Dim rcode As Long
+Dim rowCount As Long
+Dim sData As String
+Dim pData() As String
+Dim i As Long
+Dim pCode As String
+Dim pMsg As String
+Dim cls As clsPipeData
+Dim sDeprecValue As String
+
+   Set cls = New clsPipeData
+   LoadData = False
+   mCArray.Clear
+   mCGridEX.Rebind
+   
+   pSASD = gSaSc.SASDAlloc
+   If Not SASDClear(gSaSc, pSASD) Then GoTo BEFORE_EXIT
+   
+   If Not cboSurveyType.Text = TEXT_CBO_STATUS_FOR_ALL Then
+      If Not SASDAddVar(gSaSc, pSASD, "SURVEY_TYPE_ID", pDataSurvey(cboSurveyType.listindex).id) Then GoTo BEFORE_EXIT
+   End If
+   
+   If Not SASDAddVar(gSaSc, pSASD, "SURVEY_NO_FR", Trim$(txtSurveyNo(0).Text)) Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSaSc, pSASD, "SURVEY_NO_TO", Trim$(txtSurveyNo(1).Text)) Then GoTo BEFORE_EXIT
+   If Not SASDAddVar(gSaSc, pSASD, "ASSET_SURVEY_NAME", txtSurveyName.Text) Then GoTo BEFORE_EXIT
+   
+   If cboStatus.Text = TEXT_CBO_STATUS_FOR_USE Then
+      If Not SASDAddVar(gSaSc, pSASD, "ASSET_STATUS", A4_ASSET_STATUS_A) Then GoTo BEFORE_EXIT
+   ElseIf cboStatus.Text = TEXT_CBO_STATUS_FOR_SELL Then
+      If Not SASDAddVar(gSaSc, pSASD, "ASSET_STATUS", A4_ASSET_STATUS_I) Then GoTo BEFORE_EXIT
+   End If
+   
+   If val(UnFormat_Number(txtDeprec_ACCR(0).Text)) > 0 Then
+      If Not SASDAddVar(gSaSc, pSASD, "DEPREC_ACCR_FR", UnFormat_Number(txtDeprec_ACCR(0).Text)) Then GoTo BEFORE_EXIT
+   End If
+   
+   If val(UnFormat_Number(txtDeprec_ACCR(1).Text)) > 0 Then
+      If Not SASDAddVar(gSaSc, pSASD, "DEPREC_ACCR_TO", UnFormat_Number(txtDeprec_ACCR(1).Text)) Then GoTo BEFORE_EXIT
+   End If
+   
+   If val(UnFormat_Number(txtAssetNet(0).Text)) > 0 Then
+      If Not SASDAddVar(gSaSc, pSASD, "ASSET_NET_FR", UnFormat_Number(txtAssetNet(0).Text)) Then GoTo BEFORE_EXIT
+   End If
+   
+   If val(UnFormat_Number(txtAssetNet(1).Text)) > 0 Then
+      If Not SASDAddVar(gSaSc, pSASD, "ASSET_NET_TO", UnFormat_Number(txtAssetNet(1).Text)) Then GoTo BEFORE_EXIT
+   End If
+   
+   If Not modUtil.CallService(gSaSc, "A4_SrhSurvey", pSASD, rcode, CALL_SERVICE_TIMEOUT, Load_Data_Fail) Then GoTo BEFORE_EXIT
+   If Not SASDShow_Return_Get(gSaSc, rcode) Then GoTo BEFORE_EXIT
+     
+   rowCount = val(SASDGetValue(gSaSc, rcode, "ROW_COUNT"))
+   
+   Set cls = New clsPipeData
+   If Not cls.init(gSaSc, ColumnPipe, rowCount, COL.C_COUNT, rcode) Then GoTo BEFORE_EXIT
+   
+   ReDim pData(COL.C_COUNT) As String
+
+   Call cls.SetValue(COL.C_ORG_NAME, "ORG_NAME")
+   Call cls.SetValue(COL.C_SURVEY_NO, "SURVEY_NO")
+   Call cls.SetValue(COL.C_ASSET_SURVEY_NAME, "ASSET_SURVEY_NAME")
+   Call cls.SetValue(COL.C_PRICE, "PRICE")
+   Call cls.SetValue(COL.C_RECIEVE_DATE, "RECEIVE_DATE")
+   Call cls.SetValue(COL.C_USEFUL_LIFE, "USEFUL_LIFE")
+   Call cls.SetValue(COL.C_DEPREC_VALUE, "DEPREC_VALUE")
+   Call cls.SetValue(COL.C_DEPREC_ACCR, "DEPREC_ACCR")
+   Call cls.SetValue(COL.C_ASSET_NET_VALUE, "ASSET_NET_VALUE")
+   Call cls.SetValue(COL.C_ASSET_STATUS, "ASSET_STATUS")
+
+   For i = 0 To rowCount - 1
+      pData(COL.C_NO) = i + 1
+      pData(COL.C_ORG_NAME) = cls.GetValue(COL.C_ORG_NAME)
+      pData(COL.C_SURVEY_NO) = cls.GetValue(COL.C_SURVEY_NO)
+      pData(COL.C_ASSET_SURVEY_NAME) = cls.GetValue(COL.C_ASSET_SURVEY_NAME)
+      pData(COL.C_PRICE) = Format_Number(cls.GetValue(COL.C_PRICE))
+      pData(COL.C_RECIEVE_DATE) = ThaiDate(cls.GetValue(COL.C_RECIEVE_DATE))
+      pData(COL.C_USEFUL_LIFE) = cls.GetValue(COL.C_USEFUL_LIFE)
+      
+      sDeprecValue = cls.GetValue(COL.C_DEPREC_VALUE)
+      pData(COL.C_DEPREC_VALUE) = Format_Number(sDeprecValue)
+      If val(sDeprecValue) = 0 Then
+            pData(COL.C_DEPREC_YEAR) = "0.00"
+      Else
+            pData(COL.C_DEPREC_YEAR) = Format_Number(str$(val(UnFormat_Number(pData(COL.C_PRICE))) / val(pData(COL.C_USEFUL_LIFE))))
+      End If
+      
+      pData(COL.C_DEPREC_ACCR) = Format_Number(cls.GetValue(COL.C_DEPREC_ACCR))
+      pData(COL.C_ASSET_NET_VALUE) = Format_Number(cls.GetValue(COL.C_ASSET_NET_VALUE))
+      pData(COL.C_ASSET_STATUS) = cls.GetValue(COL.C_ASSET_STATUS)
+      If pData(COL.C_ASSET_STATUS) = A4_ASSET_STATUS_A Then
+         pData(COL.C_ASSET_STATUS) = A4_ASSET_STATUS_A_DESC
+      ElseIf pData(COL.C_ASSET_STATUS) = A4_ASSET_STATUS_I Then
+         pData(COL.C_ASSET_STATUS) = A4_ASSET_STATUS_I_DESC
+      End If
+      mCArray.Add pData
+   Next i
+
+   mCGridEX.Rebind
+   LoadData = True
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Function
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "LoadData")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Function
+
+Private Sub Form_Unload(Cancel As Integer)
+On Error GoTo ErrHandle
+
+   Set mLock = Nothing
+   Set mCGridEX = Nothing
+   Set mCArray = Nothing
+   Set frmACCS445 = Nothing
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Unload")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub LoadCboData()
+On Error GoTo ErrHandle
+
+   Call LoadCboSurveyType(cboSurveyType, pDataSurvey, True)
+   cboSurveyType.listindex = cboSurveyType.ListCount - 1
+   
+   cboStatus.Clear
+   cboStatus.AddItem TEXT_CBO_STATUS_FOR_ALL
+   cboStatus.AddItem TEXT_CBO_STATUS_FOR_USE
+   cboStatus.AddItem TEXT_CBO_STATUS_FOR_SELL
+   cboStatus.listindex = 0
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "loadCboData")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Function validateData() As Boolean
+On Error GoTo ErrHandle
+   
+   Dim enErrType As Enum_ErrorType
+   
+   validateData = False
+   
+'   หมายเลขครุภัณฑ์
+   If Not AccValidate_TextBox_FromTo(txtSurveyNo(0), txtSurveyNo(1), " หมายเลขครุภัณฑ์ (จาก)", " หมายเลขครุภัณฑ์ (ถึง)") Then
+      mLock.UnlockUI
+      If txtSurveyNo(0).Enabled And txtSurveyNo(0).Visible Then txtSurveyNo(0).SetFocus
+      GoTo BEFORE_EXIT
+   End If
+   
+   'ค่าเสื่อมสะสม
+   If Not AccValidate_TextBox_FromTo(txtDeprec_ACCR(0), txtDeprec_ACCR(1), "ค่าเสื่อมสะสม (จาก)", "ค่าเสื่อมสะสม (ถึง)", False, False, TextBoxStyle_Number, enErrType) Then
+      mLock.UnlockUI
+      Call CtrlSetFocusFromTo(txtDeprec_ACCR(0), txtDeprec_ACCR(1), enErrType)
+      GoTo BEFORE_EXIT
+   End If
+   
+'   If UnFormat_Number(txtDeprec_ACCR(0).Text) <> "0.00" And UnFormat_Number(txtDeprec_ACCR(1).Text) = "0.00" Then
+'      txtDeprec_ACCR(1).Text = txtDeprec_ACCR(0).Text
+'   End If
+'   If txtDeprec_ACCR(0).Text <> "" Then
+'      If Not AccValidate_Number_FromTo(UnFormat_Number(txtDeprec_ACCR(0).Text), UnFormat_Number(txtDeprec_ACCR(1).Text), lblDeprec.Caption & "(จาก)", lblDeprec.Caption & "(ถึง)", True, True) Then
+'         mLock.UnlockUI
+'         If txtDeprec_ACCR(0).Enabled And txtDeprec_ACCR(0).Visible Then txtDeprec_ACCR(0).SetFocus
+'         GoTo BEFORE_EXIT
+'      End If
+'   End If
+   
+   'มูลค่าสินทรัพย์สุทธิ
+   If Not AccValidate_TextBox_FromTo(txtAssetNet(0), txtAssetNet(1), "มูลค่าสินทรัพย์สุทธิ (จาก)", "มูลค่าสินทรัพย์สุทธิ (ถึง)", False, False, TextBoxStyle_Number, enErrType) Then
+      mLock.UnlockUI
+      Call CtrlSetFocusFromTo(txtAssetNet(0), txtAssetNet(1), enErrType)
+      GoTo BEFORE_EXIT
+   End If
+   
+'   If UnFormat_Number(txtAssetNet(0).Text) <> "0.00" And UnFormat_Number(txtAssetNet(1).Text) = "0.00" Then
+'      txtAssetNet(1).Text = txtAssetNet(0).Text
+'   End If
+'   If txtAssetNet(0).Text <> "" Then
+'      If Not AccValidate_Number_FromTo(UnFormat_Number(txtAssetNet(0).Text), UnFormat_Number(txtAssetNet(1).Text), lblAssetNet.Caption & "(จาก)", lblAssetNet.Caption & "(ถึง)", True, True) Then
+'         mLock.UnlockUI
+'         If txtAssetNet(0).Enabled And txtAssetNet(0).Visible Then txtAssetNet(0).SetFocus
+'         GoTo BEFORE_EXIT
+'      End If
+'   End If
+'
+   validateData = True
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "validateData")
+   Err.Raise gErrhandler.LastErrNo, "validateData", gErrhandler.LastErrMsg
+End Function
+
+Private Sub ClearField()
+On Error GoTo ErrHandle
+Dim obj As control
+   
+   For Each obj In Me
+      
+      If TypeOf obj Is SmartTextBox Then
+         If obj.name <> "txtOrgName" And gUser.Org_Center = "Y" Then obj.Text = ""
+      ElseIf TypeOf obj Is MaskEdBox Then
+         If obj.name <> "mskorg" And gUser.Org_Center = "Y" Then obj.Text = ClearMskEd(obj)
+      End If
+   Next
+   cboSurveyType.listindex = cboSurveyType.ListCount - 1
+   cboStatus.listindex = 0
+   
+   Call ClearGrid
+   
+Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "ClearField")
+   Err.Raise gErrhandler.LastErrNo, "ClearField", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub ClearGrid()
+On Error GoTo ErrHandle
+
+   If mCArray.ItemCount > 0 Then
+      mCArray.Clear
+      mCGridEX.Rebind
+   End If
+   
+    cmdPrint.Enabled = False
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "ClearGrid")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub txtAssetNet_Change(Index As Integer)
+On Error GoTo ErrHandle
+
+   Call ClearGrid
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "txtAssetNet_Change")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub txtDeprec_ACCR_Change(Index As Integer)
+On Error GoTo ErrHandle
+
+   Call ClearGrid
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "txtDeprec_ACCR_Change")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub txtSurveyNo_Change(Index As Integer)
+On Error GoTo ErrHandle
+
+   Call ClearGrid
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "txtSurveyNo_Change")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub txtSurveyName_Change()
+On Error GoTo ErrHandle
+
+   Call ClearGrid
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "txtSurveyName_Change")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+

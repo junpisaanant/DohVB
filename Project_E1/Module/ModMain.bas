@@ -1,0 +1,807 @@
+Attribute VB_Name = "ModMain"
+Option Explicit
+Public Const APP_NAME As String = "ระบบทะเบียนเครื่องจักรกล"
+'Public Const APP_CODE As String = "P2EMS1"
+Public Const APP_CODE As String = "P3EMS1"
+Private Const MODULE_NAME As String = "modMain"
+Public Const gConstFormat_16Digit = "99999999999999.99"
+Public Const gConstFormat_9Digit = "9999999.99"
+Public Const gConstFormat_10 = "9999999999"
+Public Const gConstFormat_14 = "99999999999999"
+Public Const CONST_TMP_FILE_PDF = "tmp_file.pdf"
+Public CONST_TMP_PATH As String '= App.path & "\Log"
+Public Enum CHK_Checkbox
+   CHK_TRUE = 1
+   CHK_FALSE = 0
+End Enum
+Public glblExpire As String
+Public gCboOfficer As ComboSelect
+Public gRuntime As Boolean
+Public Const CHECK_PERMISSION As Boolean = True
+Public gSaSc As SASc5CLI.SASc_5
+Private gLogOut As Boolean
+'Public frmMain As frmMain
+
+Public Property Let logOut(value_ As Boolean)
+   gLogOut = value_
+End Property
+
+
+Sub Main()
+On Error GoTo ErrHandle
+   Dim sApp_Msg As String
+   Dim sMsgFileId As String
+   Dim fVerifyOK As Boolean
+   Dim blnRegister As Boolean
+   
+   gRuntime = True
+   If App.PrevInstance Then
+      MsgBox App.EXEName & " is already running.", vbCritical
+      End
+   End If
+   
+   gVersion = App.Major & "." & App.Minor & "." & App.Revision
+   
+   Call ChangeBudgetEquipType("F")
+   
+   Load frmMain
+   Load frmGhost
+   
+   Call frmGhost.DTMC1.start(modConstants.CONST_DTM_NODE, APP_CODE, gVersion & ".0", App.path)
+   
+   
+   Dim cmdLine As String
+   Dim s As String
+   cmdLine = Command()
+   If Len(Trim$(cmdLine)) > 0 Then
+      s = UCase(cmdLine)
+      If s = "EXIT" Then
+          End
+          Exit Sub
+      End If
+   End If
+'===================================================
+   
+   Screen.MousePointer = vbArrowHourglass
+
+   Call InitializeDateData
+   fVerifyOK = True
+   
+   If Not gLogOut Then
+      Load frmVerStamp
+      If frmVerStamp.ConflictFilesCount > 0 Then
+         frmVerStamp.Show vbModal
+         fVerifyOK = frmVerStamp.m_fOK
+      End If
+      Unload frmVerStamp
+      Set frmVerStamp = Nothing
+   
+      If Not fVerifyOK Then
+         End
+      End If
+      
+      Screen.MousePointer = vbDefault
+
+      Set gLog = New clsLogFile
+      gLog.DayKeepLog = 10
+      gLog.ClearLog
+      gLog.Enable = True
+
+      '########## Show  Screen Wait ##################
+      Call ShowWait
+      '########## End ################################
+      Call InitVariable
+      'CONST_TMP_PATH = App.path & "\Log"
+      CONST_TMP_PATH = gAppPathReport
+      
+      'frmMain.cStatusBar1.User = gUserName
+   End If
+   
+   
+   Set gErrhandler = New ErrorHandler
+   Set gConColl = New Collection
+   Set gConHwnd = New Collection
+   Set gUser = New clsUser
+   If Not ConnectServer(gSaSc) Then
+      Call EndProgram
+      GoTo BEFORE_EXIT
+   End If
+   If Not Get_DBMode Then
+      Call EndProgram
+      GoTo BEFORE_EXIT
+   End If
+   
+   If Not gLogOut Then
+      Call HideWait
+   End If
+   '************* New ***********
+   
+   frmMain.lblProcess.Caption = gConstWaitMassage
+   frmMain.lblDisplay_msg.FileName = ""
+   frmMain.Show
+   hwnd_frmMainmenu = frmMain.hwnd
+   frmMain.enabled = False
+   Screen.MousePointer = 11
+   
+   '******** client register *************
+   blnRegister = GetCheckRegister(frmGhost.DTMC1.GetMAC, frmGhost.DTMC1.GetCName)
+   
+   '******** check version and get app message *************
+   If Not GetCheckVersion(frmMain, sApp_Msg, sMsgFileId) Then
+      Call EndProgram
+      GoTo BEFORE_EXIT
+   End If
+   
+   frmMain.lblDatabaseMode.Caption = gDatabaseMode
+   frmMain.cStatusBar1.CurrentTime = gCurrentDateTime
+   
+   '******** get smartis host and port *************
+   If Not Get_HostSmartis Then
+      GoTo CHECK_CLIENT_REGISTER
+   End If
+  ' gNoticePath = App.path & "\" & APP_CODE & "\"
+   '******** get message file (if message file id exist and smartis host&port exist) *************
+   If sMsgFileId <> "" And gHostSmtisNotice <> "" And gPortSmtisNotice <> "" Then
+      Dim mSmtis As clsSmtis
+      Set mSmtis = New clsSmtis
+      If mSmtis.Connect(frmGhost.SmarTISc1, gSmtisConnectType.Notice) Then
+         If mSmtis.RecvFile(frmGhost.SmarTISc1, gNoticePath, PREFIX_NOTIC & APP_CODE & gNoticeFileType, sMsgFileId) Then
+            frmMain.lblDisplay_msg.FileName = gNoticePath & PREFIX_NOTIC & APP_CODE & gNoticeFileType
+         End If
+         Call mSmtis.DisConnect(frmGhost.SmarTISc1)
+      End If
+   End If
+   
+   '******** check client register *************
+CHECK_CLIENT_REGISTER:
+   frmMain.cmdLogIn.enabled = False
+   If blnRegister Then
+      Call RegisComplete
+   End If
+      
+   frmMain.lblDisplay_msg.left = 900
+   frmMain.lblDisplay_msg.Top = 1840
+   frmMain.lblDisplay_msg.Width = 10515
+   frmMain.lblDisplay_msg.Height = 4380
+   
+   frmMain.enabled = True
+   frmMain.lblProcess.Caption = ""
+   Screen.MousePointer = 0
+      
+   
+BEFORE_EXIT:
+    Exit Sub
+ErrHandle:
+    Call gErrhandler.LogError(MODULE_NAME, "main")
+    Err.Raise gErrhandler.LastErrNo, "main", gErrhandler.LastErrMsg
+End Sub
+Private Sub RegisComplete()
+On Error GoTo ErrHandle
+   frmMain.cmdLogIn.enabled = True
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "RegisComplete")
+   Err.Raise gErrhandler.LastErrNo, "RegisComplete", gErrhandler.LastErrMsg
+End Sub
+Public Function GetServerUserDate(Optional IncludeTime As Boolean = False) As String
+On Error GoTo ErrHandle
+
+   GetServerUserDate = ThaiDate(frmMain.cStatusBar1.CurrentTime)
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "GetDateTime")
+   Err.Raise gErrhandler.LastErrNo, "GetDateTime", gErrhandler.LastErrMsg
+End Function
+
+Public Function GetReportDateTime() As String
+On Error GoTo ErrHandle
+
+   GetReportDateTime = "วันที่พิมพ์ : " & GetServerUserDate(True)
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "GetDateTime")
+   Err.Raise gErrhandler.LastErrNo, "GetDateTime", gErrhandler.LastErrMsg
+End Function
+
+'Public Function CheckNumberFloating(ByVal sTxt As String, ByVal DigitFormat As String) As Boolean
+'On Error GoTo ErrHandle
+'Dim i As Long
+'Dim lngDigitNumber As Long
+'Dim lngDigitFloating As Long
+'
+'CheckNumberFloating = False
+'
+'   If Not IsNumeric(sTxt) Then GoTo BEFORE_EXIT
+'
+'   i = InStr(1, DigitFormat, ".")
+'   If i <= 0 Then
+'      lngDigitNumber = Len(DigitFormat)
+'      lngDigitFloating = 0
+'   Else
+'      lngDigitFloating = Len(Mid(DigitFormat, i + 1))
+'      lngDigitNumber = Len(Mid(DigitFormat, 1, i - 1))
+'   End If
+'
+'   i = InStr(1, sTxt, ".")
+'   If i <= 0 Then
+'      If lngDigitNumber < Len(sTxt) Then
+'         GoTo BEFORE_EXIT
+'      End If
+'
+'   Else
+'
+'      If lngDigitNumber < Len(Mid(sTxt, 1, i - 1)) Then
+'         GoTo BEFORE_EXIT
+'      End If
+'
+'      If Len(Mid(sTxt, i + 1)) = 0 Then
+'         GoTo BEFORE_EXIT  ' เช่น  250.
+'      Else
+'
+'         If lngDigitFloating < Len(Mid(sTxt, i + 1)) Then
+'            GoTo BEFORE_EXIT
+'         End If
+'
+'      End If
+'
+'   End If
+'
+'CheckNumberFloating = True
+'
+'BEFORE_EXIT:
+'   Exit Function
+'ErrHandle:
+'   Call gErrhandler.LogError(MODULE_NAME, "CheckNumberFloating")
+'   Err.Raise gErrhandler.LastErrNo, "CheckNumberFloating", gErrhandler.LastErrMsg
+'End Function
+
+Public Sub ShowMainMenu()
+On Error GoTo ErrHandle
+
+   frmEMSM101.Show
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "EndForm")
+   Err.Raise gErrhandler.LastErrNo, "EndForm", gErrhandler.LastErrMsg
+End Sub
+
+Public Sub HideMainMenu()
+On Error GoTo ErrHandle
+
+   frmEMSM101.Hide
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "HideMainMenu")
+   Err.Raise gErrhandler.LastErrNo, "HideMainMenu", gErrhandler.LastErrMsg
+End Sub
+
+Public Sub SetButton(p_iActMode As Enum_ScrMode, Form As Form)
+Dim obj As control
+   
+   With Form
+   
+      .cmdAdd.Top = 6740
+      .cmdEdit.Top = 6740
+      .cmdDelete.Top = 6740
+      .cmdSave.Top = 6740
+      .cmdCancel.Top = 6740
+      .cmdSearch.Top = 6740
+      .cmdSave.Top = 6740
+      .cmdExit.Top = 6740
+      
+    
+      Select Case .name
+         Case "frmEMSS102", "frmEMSS106"
+            .cmdPrint.Top = 6740
+      End Select
+            
+      Select Case p_iActMode
+      
+         Case Initial
+         
+            .cmdAdd.enabled = True
+            .cmdEdit.enabled = True
+            .cmdDelete.enabled = True
+            .cmdSave.enabled = True
+            .cmdCancel.enabled = True
+            
+            .cmdAdd.Visible = True
+            .cmdEdit.Visible = True
+            .cmdDelete.Visible = True
+            .cmdSearch.Visible = True
+            .cmdCancel.Visible = False
+            .cmdSave.Visible = False
+            .cmdExit.enabled = True
+            .cmdExit.Visible = True
+            .cmdSave.left = 8940
+            .cmdCancel.left = 10320
+            .cmdExit.left = 10320
+            
+            Select Case .name
+               Case "frmEMSS102", "frmEMSS106"
+                  .cmdPrint.Top = 6740
+                  .cmdPrint.Visible = True
+            End Select
+                       
+         Case Add
+         
+            .cmdAdd.enabled = False
+            .cmdEdit.enabled = False
+            .cmdDelete.enabled = False
+            .cmdSave.enabled = True
+            .cmdCancel.enabled = True
+            
+            .cmdAdd.Visible = True
+            .cmdEdit.Visible = False
+            .cmdDelete.Visible = False
+            .cmdSearch.Visible = False
+            .cmdCancel.Visible = True
+            .cmdSave.Visible = True
+            
+            .cmdExit.enabled = False
+            .cmdExit.Visible = False
+            .cmdCancel.left = 10320
+            .cmdSave.left = 8940
+            
+            Select Case .name
+               Case "frmEMSS102", "frmEMSS106"
+                  .cmdPrint.Top = 6740
+                  .cmdPrint.Visible = False
+            End Select
+         
+         Case edit
+         
+            .cmdAdd.enabled = False
+            .cmdEdit.enabled = False
+            .cmdDelete.enabled = False
+            .cmdSave.enabled = True
+            .cmdCancel.enabled = True
+            
+            .cmdAdd.Visible = False
+            .cmdEdit.Visible = True
+            .cmdDelete.Visible = False
+            .cmdSearch.Visible = False
+            .cmdCancel.Visible = True
+            .cmdSave.Visible = True
+            .cmdExit.Visible = False
+            .cmdCancel.left = 10320
+            .cmdSave.left = 8940
+            
+            Select Case .name
+               Case "frmEMSS102", "frmEMSS106"
+                  .cmdPrint.Top = 6740
+                  .cmdPrint.Visible = False
+            End Select
+            
+'         Case Locked
+'
+'            For Each obj In Form
+'                obj.Enabled = False
+'            Next
+'            .cmdExit.Enabled = True
+      End Select
+   End With
+   
+End Sub
+
+Public Sub AddTaxDate(sForm As Form)
+Dim i As Integer
+
+   Call InitializeDateData ' เรียกเดือนออกมาแสดง
+   With sForm.cboTax_Date
+      .Clear
+      For i = 1 To 12
+         .AddItem LongMonthTH(i)
+      Next
+
+   End With
+End Sub
+
+
+Public Function Format_Org(ByVal pData As String, Optional ByVal isIncludeSpace As Boolean = True) As String
+On Error GoTo ErrHandle
+
+   If pData <> "" Then
+      If isIncludeSpace Then
+         Format_Org = Mid(pData, 1, 3) & "-" & Mid(pData, 4, 2)
+      Else
+         Format_Org = Replace(pData, "-", "")
+      End If
+   Else
+      Format_Org = gConstOrgFormat
+   End If
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Format_Machine")
+   Err.Raise gErrhandler.LastErrNo, "Format_Machine", gErrhandler.LastErrMsg
+End Function
+
+Public Function Validate_Org(ByVal MskEd As MaskEdBox, Optional isRequire As Boolean = True, Optional ByVal pCaption1 = "", Optional ByVal pCaption2 = "") As Boolean
+On Error GoTo ErrHandle
+ Dim sFormat As String
+ Dim intLenght As Integer
+ Dim sOrg As String
+ Dim sOrg_Code As String
+ Dim sOrg_subcode As String
+ 
+   Validate_Org = False
+   
+   sFormat = gConstOrgFormat
+   intLenght = 5
+   
+   If Not isRequire Then
+      If MskEd.Text = sFormat Then Validate_Org = True: GoTo BEFORE_EXIT
+   Else
+      If MskEd.Text = sFormat Then
+        Call GetResMsg(0, GetMsg(Missing_Data, pCaption1), , vbExclamation, MSG_TITLE_EXCLAMATION)
+        GoTo BEFORE_EXIT
+      End If
+      sOrg = Replace(MskEd.Text, "-", "")
+      sOrg_Code = Mid(Replace(sOrg, "_", ""), 1, 3)
+      sOrg_subcode = Mid(sOrg, 4, 2)
+      If Len(sOrg_Code) = 3 And Trim$(sOrg_subcode) = "__" Then
+         MskEd.Text = sOrg_Code & "-00"
+      End If
+   End If
+   
+   If Len(Replace(Replace(MskEd.Text, "-", ""), "_", "")) < intLenght Then
+     Call GetResMsg(0, GetMsg(Invalid_Data, pCaption1, pCaption2), , vbExclamation, MSG_TITLE_EXCLAMATION)
+     GoTo BEFORE_EXIT
+   Else
+     Validate_Org = True
+   End If
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Validate_Org")
+   Err.Raise gErrhandler.LastErrNo, "Validate_Org", gErrhandler.LastErrMsg
+End Function
+Public Sub TerminateMain()
+On Error GoTo ErrHandle
+  Call UnloadAllForm
+  If Not gErrhandler Is Nothing Then Set gErrhandler = Nothing
+  If Not gConColl Is Nothing Then Set gConColl = Nothing
+  If Not gConHwnd Is Nothing Then Set gConHwnd = Nothing
+  If Not gSaSc Is Nothing Then Set gSaSc = Nothing
+  If Not gUser Is Nothing Then Set gUser = Nothing
+  
+    
+BEFORE_EXIT:
+    Exit Sub
+ErrHandle:
+    Call gErrhandler.LogError(MODULE_NAME, "TerminateMain")
+    Err.Raise gErrhandler.LastErrNo, "TerminateMain", gErrhandler.LastErrMsg
+End Sub
+Public Function CheckStatusCode(ByVal pData As String, Optional ByVal EndofRent As String = "") As String
+On Error GoTo ErrHandle
+
+      Select Case pData
+      
+         Case gEqStatus.Idle '"C ว่าง"
+            If EndofRent <> "" Then
+               CheckStatusCode = gEqStatus.Rent
+            Else
+               CheckStatusCode = gEqStatus.Idle
+            End If
+            
+         Case Else
+            CheckStatusCode = pData
+      End Select
+
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "CheckStatus")
+   Err.Raise gErrhandler.LastErrNo, "CheckStatus", gErrhandler.LastErrMsg
+End Function
+Public Function CheckStatusName(ByVal pData As String, Optional ByVal isIncludeName As Boolean = True, Optional ByVal EndofRent As String = "") As String
+On Error GoTo ErrHandle
+
+   If isIncludeName Then
+   
+      Select Case pData
+      
+         Case gEqStatus.Rent '"A อยู่ระหว่างเช่า"
+            CheckStatusName = gEqStatus.rentName
+            
+         Case gEqStatus.Repair '"B อยู่ระหว่างซ่อม"
+            If EndofRent <> "" Then
+               CheckStatusName = gEqStatus.RepairName & " (" & gEqStatus.rentName & ")"
+            Else
+               CheckStatusName = gEqStatus.RepairName
+            End If
+            
+         Case gEqStatus.Idle '"C ว่าง"
+            If EndofRent <> "" Then
+               CheckStatusName = gEqStatus.rentName
+            Else
+               CheckStatusName = gEqStatus.IdleName
+            End If
+            
+         Case gEqStatus.Wait_Disposal '"D เสนออนุมัติแทงจำหน่าย"
+            If EndofRent <> "" Then
+               CheckStatusName = gEqStatus.Wait_DisposalName & " (" & gEqStatus.rentName & ")"
+            Else
+               CheckStatusName = gEqStatus.Wait_DisposalName
+            End If
+            
+         Case gEqStatus.Wait_Approve '"E อนุมัติจำหน่าย"
+            If EndofRent <> "" Then
+               CheckStatusName = gEqStatus.Wait_ApproveName & " (" & gEqStatus.rentName & ")"
+            Else
+               CheckStatusName = gEqStatus.Wait_ApproveName
+            End If
+         
+         Case gEqStatus.Wait_Repair '"I รอซ่อม"
+            CheckStatusName = gEqStatus.Wait_RepairName
+                        
+         Case gEqStatus.Lock '"F Lock เครื่องจักรกล"
+            CheckStatusName = gEqStatus.LockName
+            
+         Case gEqStatus.Lost '"G สูญหาย"
+            CheckStatusName = gEqStatus.LostName
+            
+         Case gEqStatus.Transfer '"H โอนย้ายเข้างานเงินทุนหมุนเวียน"
+            CheckStatusName = gEqStatus.TransferName
+     
+         Case gEqStatus.Disposal '"I จำหน่ายแล้ว"
+            CheckStatusName = gEqStatus.DisposalName
+            
+         Case gEqStatus.Disposal '"I จำหน่ายแล้ว"
+            CheckStatusName = gEqStatus.DisposalName
+         
+      End Select
+   End If
+
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "CheckStatus")
+   Err.Raise gErrhandler.LastErrNo, "CheckStatus", gErrhandler.LastErrMsg
+End Function
+Public Function CheckFlagForTrans(ByVal pData As String, Optional ByVal isIncludeFlagName As Boolean = True) As String
+On Error GoTo ErrHandle
+
+   If isIncludeFlagName Then
+   
+      Select Case pData
+      
+         Case gFlagForTrans.Trans ' "T"
+            CheckFlagForTrans = gFlagForTrans.TransName ' "โอนย้ายออก"
+            
+         Case gFlagForTrans.FromTrans ' "Y"
+            CheckFlagForTrans = gFlagForTrans.FromTransName ' "มาจากการโอนย้าย"
+            
+         Case gFlagForTrans.Normal ' "N"
+            CheckFlagForTrans = gFlagForTrans.NormalName ' "ไม่มีการโอนย้าย"
+            
+      End Select
+   End If
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "CheckFlagForTrans")
+   Err.Raise gErrhandler.LastErrNo, "CheckFlagForTrans", gErrhandler.LastErrMsg
+End Function
+Public Function CheckEQ_IND_NAME(ByVal pData As String, Optional ByVal isIncludeFlagName As Boolean = True) As String
+On Error GoTo ErrHandle
+
+   If isIncludeFlagName Then
+      Select Case pData
+         Case gEqind.Notuse ' "0"
+            CheckEQ_IND_NAME = gEqind.Notuse_name ' "ใช้งานไม่ได้"
+         Case gEqind.VaryDecay ' "1"
+            CheckEQ_IND_NAME = gEqind.VaryDecay_name ' "ชำรุดมาก"
+         Case gEqind.Decay ' "2"
+            CheckEQ_IND_NAME = gEqind.Decay_name ' "ชำรุด"
+         Case gEqind.Enough ' "3"
+            CheckEQ_IND_NAME = gEqind.Enough_name ' "พอใช้"
+         Case gEqind.Good ' "4"
+            CheckEQ_IND_NAME = gEqind.Good_name ' "ดี"
+         Case gEqind.VeryGood ' "5"
+            CheckEQ_IND_NAME = gEqind.VeryGood_name ' "ดีมาก"
+      End Select
+   Else
+      Select Case pData
+         Case gEqind.Notuse_name ' "ใช้งานไม่ได้"
+            CheckEQ_IND_NAME = gEqind.Notuse  ' "0"
+         Case gEqind.VaryDecay_name  ' "ชำรุดมาก"
+            CheckEQ_IND_NAME = gEqind.VaryDecay ' "1"
+         Case gEqind.Decay_name ' "ชำรุด"
+            CheckEQ_IND_NAME = gEqind.Decay  ' "2"
+         Case gEqind.Enough_name ' "พอใช้"
+            CheckEQ_IND_NAME = gEqind.Enough  ' "3"
+         Case gEqind.Good_name ' "ดี"
+            CheckEQ_IND_NAME = gEqind.Good  ' "4"
+         Case gEqind.VeryGood_name ' "ดีมาก"
+            CheckEQ_IND_NAME = gEqind.VeryGood ' "5"
+      End Select
+      
+      
+   End If
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "CheckEQ_IND_NAME")
+   Err.Raise gErrhandler.LastErrNo, "CheckEQ_IND_NAME", gErrhandler.LastErrMsg
+End Function
+Public Function CheckDateFromTo(pUserDateFrom As String, pUserDateTo As String, pStr1 As String, pStr2 As String) As Boolean
+On Error GoTo ErrHandle
+
+   CheckDateFromTo = False
+      
+      If pUserDateTo <> gConstMskDate Then
+         If Not Validate_Date(pUserDateTo) Then GoTo BEFORE_EXIT
+         
+         If pUserDateFrom = gConstMskDate Then
+            MsgBox GetMsg(Missing_Data, pStr1), vbExclamation, MSG_TITLE_EXCLAMATION
+            GoTo BEFORE_EXIT
+         End If
+         
+         If Not Validate_Date(pUserDateFrom) Then GoTo BEFORE_EXIT
+         
+         If DateCompare(pUserDateFrom, pUserDateTo) < 0 Then
+            Call GetResMsg(0, "ข้อมูล" & pStr1 & "มากกว่า" & pStr2 & "โปรดระบุใหม่" _
+                     , , vbExclamation, MSG_TITLE_EXCLAMATION)
+            GoTo BEFORE_EXIT
+         End If
+      End If
+   
+   CheckDateFromTo = True
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "CheckDateFromTo")
+   Err.Raise gErrhandler.LastErrNo, "CheckDateFromTo", gErrhandler.LastErrMsg
+End Function
+Public Sub ModDisConnect()
+On Error GoTo ErrHandle
+
+  If Not gSaSc Is Nothing Then
+      Call DisConnect(gSaSc)
+  End If
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "DisConnect")
+   Err.Raise gErrhandler.LastErrNo, "DisConnect", gErrhandler.LastErrMsg
+End Sub
+Public Function LoadDataCbo_RentJob(ByRef cboName As ComboBox, ByRef pData() As String) As Boolean
+On Error GoTo ErrHandle
+Dim pSASD As Long
+Dim rcode As Long
+Dim lngRowCount As Long, lngColCount As Long
+Dim sData As String
+Dim i As Long
+
+   LoadDataCbo_RentJob = False
+
+   pSASD = gSaSc.SASDAlloc
+   
+   cboName.Clear
+
+   If Not SASDClear(gSaSc, pSASD) Then GoTo BEFORE_EXIT
+
+   ' ' If Not AddEXtra_Var(gSASc, pSASD) Then GoTo BEFORE_EXIT
+   rcode = gSaSc.CallService("E2_LstRentJob", pSASD, CALL_SERVICE_TIMEOUT)
+   If rcode <= 0 Then
+      Call GetResMsg(ERR_CODE_LOAD_FAIL, , "E2_LstRentJob" & " " & gSaSc.GetLastError, vbCritical, MSG_TITLE_CRITICAL)
+      GoTo BEFORE_EXIT
+   End If
+
+   If Not SASDShow_Return_Get(gSaSc, rcode, , , False) Then GoTo BEFORE_EXIT
+
+   lngRowCount = SASDGetValue(gSaSc, rcode, row_count)
+   lngColCount = SASDGetValue(gSaSc, rcode, COL_COUNT)
+   ReDim pDataReturn(lngColCount - 1) As String
+
+   ReDim pData(lngRowCount, 1) As String
+   For i = 0 To lngRowCount - 1
+      Call GetData_Record_Array(gSaSc, rcode, pDataReturn, i)
+      pData(i, 0) = pDataReturn(0)
+      pData(i, 1) = pDataReturn(1)
+      Call cboName.AddItem(pData(i, 1), i)
+   Next i
+
+   LoadDataCbo_RentJob = True
+
+BEFORE_EXIT:
+   Call CallSASDFree(gSaSc, pSASD, rcode)
+   Exit Function
+ErrHandle:
+   Call CallSASDFree(gSaSc, pSASD, rcode)
+   Call gErrhandler.LogError(MODULE_NAME, "LoadDataCbo_RentJob")
+   Err.Raise gErrhandler.LastErrNo, "LoadDataCbo_RentJob", gErrhandler.LastErrMsg
+End Function
+Public Function LoadDataCbo_RentType(ByRef cboName As ComboBox, ByRef pData() As String) As Boolean
+On Error GoTo ErrHandle
+
+   cboName.Clear
+   ReDim pData(3, 1) As String
+   
+   With cboName
+      .Clear
+      .AddItem gRentType.Annaul_Rate_name
+      .AddItem gRentType.Daily_Rate_name
+      .AddItem gRentType.Hourly_Rate_name
+      .AddItem gRentType.Fund_Support_Vehicle_name
+   End With
+   pData(0, 0) = gRentType.Annaul_Rate
+   pData(0, 1) = gRentType.Annaul_Rate_name
+   pData(1, 0) = gRentType.Daily_Rate
+   pData(1, 1) = gRentType.Daily_Rate_name
+   pData(2, 0) = gRentType.Hourly_Rate
+   pData(2, 1) = gRentType.Hourly_Rate_name
+   pData(3, 0) = gRentType.Fund_Support_Vehicle
+   pData(3, 1) = gRentType.Fund_Support_Vehicle_name
+
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "LoadDataCbo_RentType")
+   Err.Raise gErrhandler.LastErrNo, "LoadDataCbo_RentType", gErrhandler.LastErrMsg
+End Function
+
+Public Function Format_Money(sData As String, Optional ByVal digit As Integer = 2, Optional ByVal isRequireComma As Boolean = True, Optional ByVal isAccFormat As Boolean = True) As String
+On Error GoTo ErrHandle
+   
+   If UnFormat_Number(sData) = 0 Or sData = "" Then
+      Format_Money = IIf(isAccFormat, "-", "")
+   ElseIf CDbl(UnFormat_Number(sData)) < 0 Then
+      Format_Money = IIf(isAccFormat, "(", "") & Format_Number(CDbl(UnFormat_Number(sData)) * IIf(isAccFormat, -1, 1), digit, isRequireComma) & IIf(isAccFormat, ")", "")
+   Else
+      Format_Money = Format_Number(sData, digit, isRequireComma)
+   End If
+   
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Format_Money")
+   Err.Raise gErrhandler.LastErrNo, "Format_Money", gErrhandler.LastErrMsg
+End Function
+Public Function Unformat_Money(sData As String, Optional digit As Long = 2) As String
+On Error GoTo ErrHandle
+   
+   If IsNumeric(sData) Then
+      Unformat_Money = UnFormat_Number(sData, digit)
+   Else
+      Unformat_Money = Format_Number(0, digit, False)
+   End If
+   
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Unformat_Money")
+   Err.Raise gErrhandler.LastErrNo, "Unformat_Money", gErrhandler.LastErrMsg
+End Function
+
+
+Public Function StrToDbl(sData As String, Optional pDigit As Long = 2) As Double
+On Error GoTo ErrHandle
+   
+   StrToDbl = CDbl(Unformat_Money(sData, pDigit))
+   
+BEFORE_EXIT:
+   Exit Function
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "StrToDbl")
+   Err.Raise gErrhandler.LastErrNo, "StrToDbl", gErrhandler.LastErrMsg
+End Function

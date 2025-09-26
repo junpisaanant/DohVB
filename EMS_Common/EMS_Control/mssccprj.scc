@@ -1,0 +1,5 @@
+SCC = This is a Source Code Control file
+
+[EMS_Control.vbp]
+SCC_Aux_Path = "\\192.2.200.234\doh_ems3\"
+SCC_Project_Name = "$/Develop_VB/EMS_Common/EMS_Control", RPFAAAAA

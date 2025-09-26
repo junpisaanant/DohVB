@@ -1,0 +1,235 @@
+VERSION 5.00
+Begin VB.Form frmACCM502 
+   BackColor       =   &H80000014&
+   BorderStyle     =   0  'None
+   Caption         =   "Form1"
+   ClientHeight    =   7275
+   ClientLeft      =   60
+   ClientTop       =   345
+   ClientWidth     =   11790
+   LinkTopic       =   "Form1"
+   LockControls    =   -1  'True
+   ScaleHeight     =   7275
+   ScaleWidth      =   11790
+   ShowInTaskbar   =   0   'False
+   StartUpPosition =   3  'Windows Default
+   Begin VB.CommandButton cmdEnd 
+      Caption         =   "กลับเมนูก่อนหน้า"
+      Height          =   495
+      Left            =   9840
+      TabIndex        =   1
+      Top             =   6480
+      Width           =   1815
+   End
+   Begin VB.Frame Frame1 
+      BackColor       =   &H00E8EFE0&
+      Height          =   6300
+      Left            =   60
+      TabIndex        =   0
+      Top             =   75
+      Width           =   11595
+      Begin VB.CommandButton cmdMenu 
+         Caption         =   "สืบค้นข้อมูลผังบัญชี"
+         Height          =   495
+         Index           =   0
+         Left            =   3604
+         TabIndex        =   7
+         Top             =   720
+         Width           =   4590
+      End
+      Begin VB.CommandButton cmdMenu 
+         Caption         =   "สืบค้นข้อมูลรหัสบัญชี GFMIS"
+         Height          =   495
+         Index           =   1
+         Left            =   3604
+         TabIndex        =   6
+         Top             =   1320
+         Width           =   4590
+      End
+      Begin VB.CommandButton cmdMenu 
+         Caption         =   "สืบค้นข้อมูลรายการลงบัญชีสมุดรายวัน (EF18)"
+         Height          =   495
+         Index           =   2
+         Left            =   3596
+         TabIndex        =   5
+         Top             =   1920
+         Width           =   4590
+      End
+      Begin VB.CommandButton cmdMenu 
+         Caption         =   "สืบค้นข้อมูลรายการบัญชีแยกประเภท (EF19)"
+         Height          =   495
+         Index           =   3
+         Left            =   3604
+         TabIndex        =   4
+         Top             =   2520
+         Width           =   4590
+      End
+      Begin VB.CommandButton cmdMenu 
+         Caption         =   "สืบค้นข้อมูลยอดคงเหลือบัญชีแยกประเภททั่วไป (EF20)"
+         Height          =   495
+         Index           =   4
+         Left            =   3604
+         TabIndex        =   3
+         Top             =   3105
+         Width           =   4590
+      End
+      Begin VB.CommandButton cmdAuditLog 
+         Caption         =   "สืบค้นประวัติการใช้งานระบบ"
+         Height          =   495
+         Left            =   3604
+         TabIndex        =   2
+         Top             =   3690
+         Width           =   4590
+      End
+   End
+End
+Attribute VB_Name = "frmACCM502"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Explicit
+
+Private mLock As clsLockUI
+Private Const MODULE_NAME = "frmACCM502"
+Private Const SCREEN_ID = "ACCM502"
+Private Const TITLE_NAME = "เมนูสืบค้น"
+
+Private Enum eMnu
+   ACCS516 = 0
+   ACCS517
+   ACCS518
+   ACCS519
+   ACCS520
+'   ACCS533
+End Enum
+
+Private Sub cmdAuditLog_Click()
+On Error GoTo ErrHandle
+   
+   Call Openform_Child(frmAuditLog, frmMain.hwnd, True)
+   
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "cmdAuditLog_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub Form_Load()
+On Error GoTo ErrHandle
+   Set mLock = New clsLockUI
+   Call mLock.Init(Me)
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+   
+   Me.tag = "SEARCH_M"
+   
+   cmdMenu(0).tag = "SEARCH_ACC"
+   cmdMenu(1).tag = "SEARCH_GFMIS"
+   cmdMenu(2).tag = "SEARCH_EF18"
+   cmdMenu(3).tag = "SEARCH_EF19"
+   cmdMenu(4).tag = "SEARCH_EF20"
+
+
+   Call InitForm_Style(Me, True, True)
+   
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Load")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub Form_Unload(Cancel As Integer)
+On Error GoTo ErrHandle
+
+   Set mLock = Nothing
+
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Unload")
+   Err.Raise gErrhandler.LastErrNo, "Form_Unload", gErrhandler.LastErrMsg
+End Sub
+
+Private Sub Form_Activate()
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+
+   frmMain.lblScreenName.Caption = TITLE_NAME
+   frmMain.cStatusBar1.FormNo = SCREEN_ID
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "Form_Activate")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdMenu_Click(Index As Integer)
+On Error GoTo ErrHandle
+   If Not mLock.LockUI Then
+      Exit Sub
+   End If
+
+   Select Case Index
+      Case eMnu.ACCS516
+         Call Openform_Child(frmACCS516, frmMain.hwnd, True)
+      Case eMnu.ACCS517
+         Call Openform_Child(frmACCS517, frmMain.hwnd, True)
+      Case eMnu.ACCS518
+         Call Openform_Child(frmACCS518, frmMain.hwnd, True)
+      Case eMnu.ACCS519
+         Call Openform_Child(frmACCS519, frmMain.hwnd, True)
+      Case eMnu.ACCS520
+         Call Openform_Child(frmACCS520, frmMain.hwnd, True)
+'      Case eMnu.ACCS533
+'         Call Openform_Child(frmACCS533, frmMain.hwnd, True)
+   End Select
+
+BEFORE_EXIT:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Exit Sub
+ErrHandle:
+   If Not mLock Is Nothing Then mLock.UnlockUI
+   Call gErrhandler.LogError(MODULE_NAME, "cmdData_Eng_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+Private Sub cmdEnd_Click()
+On Error GoTo ErrHandle
+
+    Unload Me
+    
+BEFORE_EXIT:
+   Exit Sub
+ErrHandle:
+   Call gErrhandler.LogError(MODULE_NAME, "cmdEnd_Click")
+   MsgBox gErrhandler.LastErrMsg
+   If Not gErrhandler.WriteErrorStackTrace() Then
+      MsgBox gErrhandler.ErrorStack
+   End If
+End Sub
+
+
+
